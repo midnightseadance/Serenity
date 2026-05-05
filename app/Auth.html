@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity | Login & Signup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-light: #d8e2f0;
+            --secondary: #ff7a9d;
+            --secondary-light: #ffd1dc;
+            --accent: #ffd166;
+            --accent-light: #fff5d9;
+            --success: #6bcf7f;
+            --light: #f8fbff;
+            --light-gray: #e8eff7;
+            --medium-gray: #8ba3c7;
+            --dark: #3a5a8c;
+            --paper-cream: #fffef5;
+            --paper-blue: #f0f7ff;
+            --paper-pink: #fff0f5;
+            --paper-green: #f0fff5;
+            --shadow-light: 0 4px 12px rgba(74, 111, 165, 0.08);
+            --shadow-medium: 0 8px 24px rgba(74, 111, 165, 0.12);
+            --shadow-strong: 0 12px 36px rgba(74, 111, 165, 0.15);
+            --radius: 16px;
+            --radius-large: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary-light) 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 650px;
+            background-color: white;
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-strong);
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        /* Welcome Side Panel */
+        .welcome-panel {
+            flex: 1;
+            background: linear-gradient(145deg, var(--primary), #5a7fb5);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .welcome-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.05"><path d="M0,0 L100,0 L100,100 Z" fill="white"/></svg>');
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .logo-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .welcome-content {
+            max-width: 400px;
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 50px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .testimonial {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Auth Forms Panel */
+        .auth-panel {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            color: var(--medium-gray);
+            font-size: 1.05rem;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            border: 2px solid var(--light-gray);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            color: var(--dark);
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(74, 111, 165, 0.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0 5px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .forgot-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), #5a7fb5);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            padding: 18px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: var(--medium-gray);
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--light-gray);
+        }
+
+        .divider-text {
+            padding: 0 15px;
+            font-size: 0.95rem;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 2px solid var(--light-gray);
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-light);
+        }
+
+        .social-btn.google:hover {
+            border-color: #DB4437;
+            color: #DB4437;
+        }
+
+        .social-btn.facebook:hover {
+            border-color: #4267B2;
+            color: #4267B2;
+        }
+
+        .social-icon {
+            font-size: 1.2rem;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--medium-gray);
+            font-size: 1rem;
+        }
+
+        .switch-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .switch-link:hover {
+            color: var(--secondary);
+        }
+
+        .switch-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .switch-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Form States */
+        .auth-form.signup-form {
+            display: none;
+        }
+
+        .terms-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 5px 0 15px;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .terms-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Validation styles */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-input.error {
+            border-color: #e74c3c;
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background-color: rgba(107, 207, 127, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            width: 25px;
+            height: 25px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 500px;
+                min-height: auto;
+            }
+            
+            .welcome-panel {
+                padding: 40px 30px;
+            }
+            
+            .auth-panel {
+                padding: 40px 30px;
+            }
+            
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            .welcome-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .auth-container {
+                border-radius: var(--radius);
+                margin: 10px 0;
+            }
+            
+            .welcome-panel, .auth-panel {
+                padding: 30px 20px;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+            
+            .auth-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .form-input {
+                padding: 14px 20px;
+            }
+        }
+
+        /* Animation for form switch */
+        .auth-form {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Decorative elements */
+        .decoration-circle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 122, 157, 0.1);
+            z-index: -1;
+        }
+
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            top: -80px;
+            right: -80px;
+        }
+
+        .circle-2 {
+            width: 150px;
+            height: 150px;
+            bottom: -60px;
+            left: -60px;
+            background-color: rgba(255, 209, 102, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Welcome Side Panel -->
+        <div class="welcome-panel">
+            <div class="logo-section">
+                <div class="logo">Serenity</div>
+                <div class="tagline">Find balance. Heal. Grow.</div>
+            </div>
+            
+            <div class="welcome-content">
+                <h2 class="welcome-title">Welcome to Serenity</h2>
+                <p class="welcome-text">Your personal space for emotional wellness, habit tracking, and mindful journaling. Start your journey to better mental health today.</p>
+                
+                <ul class="features-list">
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <span>Track your mood & emotions</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <span>Personalized journaling</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span>Monitor habits & progress</span>
+                    </li>
+                    <li class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <span>Build healthy routines</span>
+                    </li>
+                </ul>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Serenity has helped me understand my emotions better and build healthier habits. It's been a game-changer for my mental wellness."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Sarah M., User for 8 months</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Auth Forms Panel -->
+        <div class="auth-panel">
+            <!-- Decorative circles -->
+            <div class="decoration-circle circle-1"></div>
+            <div class="decoration-circle circle-2"></div>
+            
+            <div class="auth-header">
+                <h2 class="auth-title" id="formTitle">Welcome Back</h2>
+                <p class="auth-subtitle" id="formSubtitle">Sign in to continue your serene journey</p>
+            </div>
+            
+            <!-- Success Message (for signup) -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Account created successfully! You can now log in.
+            </div>
+            
+            <div class="form-container">
+                <!-- Login Form -->
+                <form class="auth-form login-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" required>
+                        <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError">Password must be at least 8 characters</div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox" class="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="loginSubmit">
+                        <span id="loginBtnText">Sign In</span>
+                        <div class="loading" id="loginLoading"></div>
+                    </button>
+                    
+                    <div class="divider">
+                        <span class="divider-text">Or continue with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google social-icon"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="social-btn facebook">
+                            <i class="fab fa-facebook-f social-icon"></i>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <span>Don't have an account?</span>
+                        <a href="#" class="switch-link" id="switchToSignup">Sign Up</a>
+                    </div>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="auth-form signup-form" id="signupForm">
+                    <div class="form-group">
+                        <label class="form-label" for="signupName">Full Name</label>
+                        <input type="text" class="form-input" id="signupName" placeholder="Your full name" required>
+                        <div class="error-message" id="signupNameError">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email Address</label>
+                        <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com" required>
+                        <div class="error-message" id="signupEmailError">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="signupPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="signupPasswordError">Password must be at least 8 characters with letters and numbers</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" class="form-input" id="signupConfirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" id="signupConfirmPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="signupConfirmPasswordError">Passwords do not match</div>
+                    </div>
+                    
+                    <div class="terms-consent">
+                        <input type="checkbox" class="checkbox" id="termsAgreement" required>
+                        <label for="termsAgreement">
+                            I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="signupSubmit">
+                        <span id="signupBtnText">Create Account</span>
+                        <div class="loading" id="signupLoading"></div>
+                    </button>
+                    
+                    <div class="divider">
+                        <span class="divider-text">Or sign up with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google social-icon"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="social-btn facebook">
+                            <i class="fab fa-facebook-f social-icon"></i>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <span>Already have an account?</span>
+                        <a href="#" class="switch-link" id="switchToLogin">Sign In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getApiBase() {
+            const origin = window.location.origin || '';
+            const isLocal =
+                origin.includes('127.0.0.1') ||
+                origin.includes('localhost');
+            const isLiveServer = origin.includes(':5500');
+
+            if (isLocal && isLiveServer) {
+                return 'http://localhost:5000/api';
+            }
+
+            if (origin.startsWith('http')) {
+                return `${origin}/api`;
+            }
+
+            return 'http://localhost:5000/api';
+        }
+
+        const API_BASE = getApiBase();
+        const TOKEN_KEY = 'serenityToken';
+
+        async function apiRequest(path, options) {
+            try {
+                const response = await fetch(`${API_BASE}${path}`, {
+                    headers: { 'Content-Type': 'application/json' },
+                    ...options
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.message || 'Request failed');
+                }
+                return data;
+            } catch (error) {
+                if (error instanceof TypeError) {
+                    throw new Error('Unable to reach the server. Please make sure the backend is running.');
+                }
+                throw error;
+            }
+        }
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const formTitle = document.getElementById('formTitle');
+        const formSubtitle = document.getElementById('formSubtitle');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Toggle between login and signup forms
+        switchToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'flex';
+            formTitle.textContent = 'Create Account';
+            formSubtitle.textContent = 'Join our serene community today';
+            successMessage.style.display = 'none';
+        });
+        
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupForm.style.display = 'none';
+            loginForm.style.display = 'flex';
+            formTitle.textContent = 'Welcome Back';
+            formSubtitle.textContent = 'Sign in to continue your serene journey';
+        });
+        
+        // Password visibility toggle
+        function setupPasswordToggle(passwordInputId, toggleButtonId) {
+            const passwordInput = document.getElementById(passwordInputId);
+            const toggleButton = document.getElementById(toggleButtonId);
+            const eyeIcon = toggleButton.querySelector('i');
+            
+            toggleButton.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    eyeIcon.classList.remove('fa-eye');
+                    eyeIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    eyeIcon.classList.remove('fa-eye-slash');
+                    eyeIcon.classList.add('fa-eye');
+                }
+            });
+        }
+        
+        // Set up password toggles
+        setupPasswordToggle('loginPassword', 'loginPasswordToggle');
+        setupPasswordToggle('signupPassword', 'signupPasswordToggle');
+        setupPasswordToggle('signupConfirmPassword', 'signupConfirmPasswordToggle');
+        
+        // Validation functions
+        function validateEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+        
+        function validatePassword(password) {
+            // At least 8 characters, with letters and numbers
+            const re = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$/;
+            return re.test(password);
+        }
+        
+        // Form validation and submission
+        // Login form
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const emailError = document.getElementById('loginEmailError');
+            const passwordError = document.getElementById('loginPasswordError');
+            const loginBtnText = document.getElementById('loginBtnText');
+            const loginLoading = document.getElementById('loginLoading');
+            
+            let isValid = true;
+            
+            // Reset errors
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            document.getElementById('loginEmail').classList.remove('error');
+            document.getElementById('loginPassword').classList.remove('error');
+            
+            // Validate email
+            if (!email || !validateEmail(email)) {
+                emailError.textContent = 'Please enter a valid email address';
+                emailError.style.display = 'block';
+                document.getElementById('loginEmail').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password || password.length < 8) {
+                passwordError.textContent = 'Password must be at least 8 characters';
+                passwordError.style.display = 'block';
+                document.getElementById('loginPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading state
+                loginBtnText.style.display = 'none';
+                loginLoading.style.display = 'block';
+
+                try {
+                    const data = await apiRequest('/auth/login', {
+                        method: 'POST',
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    sessionStorage.setItem(TOKEN_KEY, data.token);
+                    localStorage.setItem(TOKEN_KEY, data.token);
+                    window.location.href = 'Home.html';
+                } catch (error) {
+                    alert(error.message);
+                } finally {
+                    loginBtnText.style.display = 'inline';
+                    loginLoading.style.display = 'none';
+                }
+            }
+        });
+        
+        // Signup form
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const termsAgreed = document.getElementById('termsAgreement').checked;
+            
+            const nameError = document.getElementById('signupNameError');
+            const emailError = document.getElementById('signupEmailError');
+            const passwordError = document.getElementById('signupPasswordError');
+            const confirmPasswordError = document.getElementById('signupConfirmPasswordError');
+            const signupBtnText = document.getElementById('signupBtnText');
+            const signupLoading = document.getElementById('signupLoading');
+            
+            let isValid = true;
+            
+            // Reset errors
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            document.getElementById('signupName').classList.remove('error');
+            document.getElementById('signupEmail').classList.remove('error');
+            document.getElementById('signupPassword').classList.remove('error');
+            document.getElementById('signupConfirmPassword').classList.remove('error');
+            
+            // Validate name
+            if (!name || name.trim().length < 2) {
+                nameError.textContent = 'Please enter your full name';
+                nameError.style.display = 'block';
+                document.getElementById('signupName').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            if (!email || !validateEmail(email)) {
+                emailError.textContent = 'Please enter a valid email address';
+                emailError.style.display = 'block';
+                document.getElementById('signupEmail').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password || !validatePassword(password)) {
+                passwordError.textContent = 'Password must be at least 8 characters with letters and numbers';
+                passwordError.style.display = 'block';
+                document.getElementById('signupPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password confirmation
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.style.display = 'block';
+                document.getElementById('signupConfirmPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate terms agreement
+            if (!termsAgreed) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading state
+                signupBtnText.style.display = 'none';
+                signupLoading.style.display = 'block';
+
+                try {
+                    await apiRequest('/auth/signup', {
+                        method: 'POST',
+                        body: JSON.stringify({ name, email, password })
+                    });
+
+                    // Show success message and switch to login
+                    successMessage.style.display = 'block';
+                    signupForm.reset();
+
+                    // Auto switch to login after 3 seconds
+                    setTimeout(() => {
+                        signupForm.style.display = 'none';
+                        loginForm.style.display = 'flex';
+                        formTitle.textContent = 'Welcome Back';
+                        formSubtitle.textContent = 'Sign in to continue your serene journey';
+                        successMessage.style.display = 'none';
+                    }, 3000);
+                } catch (error) {
+                    alert(error.message);
+                } finally {
+                    signupBtnText.style.display = 'inline';
+                    signupLoading.style.display = 'none';
+                }
+            }
+        });
+        
+        // Real-time validation for signup form
+        document.getElementById('signupPassword').addEventListener('input', function() {
+            const password = this.value;
+            const errorElement = document.getElementById('signupPasswordError');
+            
+            if (validatePassword(password)) {
+                this.classList.remove('error');
+                this.classList.add('success');
+                errorElement.style.display = 'none';
+            } else if (password.length > 0) {
+                this.classList.remove('success');
+                this.classList.add('error');
+                errorElement.style.display = 'block';
+            } else {
+                this.classList.remove('error', 'success');
+                errorElement.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('signupConfirmPassword').addEventListener('input', function() {
+            const confirmPassword = this.value;
+            const password = document.getElementById('signupPassword').value;
+            const errorElement = document.getElementById('signupConfirmPasswordError');
+            
+            if (confirmPassword === password && confirmPassword.length > 0) {
+                this.classList.remove('error');
+                this.classList.add('success');
+                errorElement.style.display = 'none';
+            } else if (confirmPassword.length > 0) {
+                this.classList.remove('success');
+                this.classList.add('error');
+                errorElement.style.display = 'block';
+            } else {
+                this.classList.remove('error', 'success');
+                errorElement.style.display = 'none';
+            }
+        });
+        
+        // Social login buttons
+        document.querySelectorAll('.social-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.classList.contains('google') ? 'Google' : 'Facebook';
+                alert(`In a real app, this would redirect to ${platform} authentication`);
+            });
+        });
+        
+        // Forgot password link
+        document.querySelector('.forgot-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = prompt('Please enter your email address to reset your password:');
+            if (email && validateEmail(email)) {
+                alert(`Password reset instructions have been sent to ${email}`);
+            } else if (email) {
+                alert('Please enter a valid email address');
+            }
+        });
+        
+        // Terms and Privacy links
+        document.querySelectorAll('.terms-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('In a real app, this would open the Terms of Service or Privacy Policy page');
+            });
+        });
+        
+        // Initialize with login form visible
+        loginForm.style.display = 'flex';
+        signupForm.style.display = 'none';
+    </script>
+</body>
+</html>
