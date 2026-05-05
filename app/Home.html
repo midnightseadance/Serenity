@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity | Mental Health Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003a70;
+            --primary-light: #b3dafe;
+            --secondary: #ff3366;
+            --secondary-light: #ff6699;
+            --accent: #ffd700;
+            --bg-light: #eaf4ff;
+            --text-dark: #003a70;
+            --text-light: #5a7a9c;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Main content sections */
+        .main-content {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+        }
+
+        /* Chatbot section */
+        .chatbot-section {
+            flex: 3;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chatbot-title i {
+            color: var(--secondary);
+        }
+
+        .chatbot-window {
+            flex: 1 1 auto;
+            min-height: 0;
+            background-color: #f9f9ff;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            overflow-y: auto;
+            border: 1px solid #e0e7ff;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            background-color: #e6f0ff;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background-color: #ffe6f0;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #d0d9ff;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 58, 112, 0.1);
+        }
+
+        .chatbot-input button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-input button:hover {
+            background-color: #0050a0;
+            transform: scale(1.05);
+        }
+
+        .chatbot-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white);
+            border: none;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+            color: var(--secondary);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .theme-option:hover {
+            background-color: var(--bg-light);
+        }
+
+        .theme-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        /* Positive feed section */
+        .positive-feed {
+            flex: 1;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .positive-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 26px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .positive-title i {
+            color: var(--accent);
+        }
+
+        .quote-container {
+            background: linear-gradient(135deg, #fbffe6, #ffefe6);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .daily-quote {
+            font-size: 20px;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .quote-author {
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .affirmations {
+            background: linear-gradient(135deg, #e6f7ff, #f0e6ff);
+            border-radius: var-radius;
+            padding: 20px;
+        }
+
+        .affirmation-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .affirmation-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #d0d9ff;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .affirmation-item:last-child {
+            border-bottom: none;
+        }
+
+        /* About section */
+        .about-section {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                flex-direction: column;
+            }
+        }
+
+        .about-content {
+            flex: 2;
+        }
+
+        .about-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            font-size: 17px;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-img {
+            width: 250px;
+            height: 250px;
+            border-radius: var(--radius);
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 58, 112, 0.15);
+        }
+
+        /* UPDATED Reviews Section with Fade Animation */
+        .reviews-section {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .reviews-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .reviews-container {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .review-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background-color: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+            .review-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .review-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-content {
+            flex: 1;
+        }
+
+        .review-title {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .review-rating {
+            color: var(--accent);
+            font-size: 18px;
+            margin-top: 8px;
+        }
+
+        .review-item.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Review navigation dots */
+        .review-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .review-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .review-dot.active {
+            background-color: var(--primary);
+        }
+
+        /* Footer spacing */
+        footer {
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header will be inserted here by JavaScript -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- Main content with chatbot and positive feed -->
+        <div class="main-content">
+            <!-- Chatbot Section -->
+            <section class="chatbot-section">
+                <h2 class="chatbot-title"><i class="fas fa-robot"></i> Serenity Companion</h2>
+                
+                <div class="chatbot-window" id="chatWindow"></div>
+                
+                <div class="chatbot-footer">
+                    <div class="chatbot-input">
+                        <input type="text" id="chatInput" placeholder="Type your message here...">
+                        <button id="sendButton"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+
+                    <!-- Chatbot control buttons -->
+                    <div class="chatbot-controls">
+                        <button class="control-btn" id="voiceToggle" title="Toggle Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="control-btn" id="historyBtn" title="View Chat History">
+                            <i class="fas fa-history"></i>
+                        </button>
+                        <button class="control-btn" id="settingsBtn" title="Chatbot Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Positive Feed Section -->
+            <section class="positive-feed">
+                <h2 class="positive-title"><!--i class="fas fa-sun"></i--> Positive Feed</h2>
+                
+                <div class="quote-container">
+                    <p class="daily-quote" id="dailyQuote">"You are braver than you believe, stronger than you seem, and smarter than you think."</p>
+                    <p class="quote-author" id="quoteAuthor">- A.A. Milne</p>
+                </div>
+                
+                <div class="affirmations">
+                    <h3 class="affirmation-title"><i class="fas fa-star"></i> Daily Affirmations</h3>
+                    <div class="affirmation-item">I am worthy of love and respect.</div>
+                    <div class="affirmation-item">I choose to focus on what I can control.</div>
+                    <div class="affirmation-item">My challenges help me grow stronger.</div>
+                    <div class="affirmation-item">I am allowed to take breaks and rest.</div>
+                    <div class="affirmation-item">Every day is a new opportunity.</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="about-content">
+                <h2 class="about-title">About Serenity</h2>
+                <p class="about-text">
+                    Serenity is your personal mental health companion, designed to support you on your journey to emotional well-being. 
+                    Our app combines evidence-based therapeutic techniques with compassionate AI to provide you with a safe space 
+                    to explore your thoughts, track your moods, and develop healthier coping strategies.
+                </p>
+                <p class="about-text">
+                    Whether you're dealing with stress, anxiety, or just need a moment of calm, Serenity offers personalized exercises, 
+                    journaling prompts, and mindfulness practices tailored to your needs. Our mission is to make mental health support 
+                    accessible, stigma-free, and available whenever you need it.
+                </p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1494173853739-c21f58b16055?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Serenity App" class="about-img">
+            </div>
+        </section>
+
+        <!-- UPDATED Reviews Section with Fade Animation -->
+        <section class="reviews-section">
+            <h2 class="reviews-title">What Our Users Say</h2>
+            <div class="reviews-container">
+                <!-- Review 1 -->
+                <div class="review-item active">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User" class="review-img">
+                    <div class="review-content">
+                        <h3 class="review-title">Alexandra M.</h3>
+                        <p class="review-text">"Serenity has been a game-changer for my anxiety. The daily check-ins and breathing exercises help me stay grounded. I've never felt more supported in my mental health journey."</p>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="review-item">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="User" class="review-img">
+                    <div class="review-content">
+                        <h3 class="review-title">Marcus T.</h3>
+                        <p class="review-text">"As someone who struggles with depression, having a non-judgmental companion like Serenity has made a huge difference. The mood tracker helps me see patterns I wasn't aware of."</p>
+                        <div class="review-rating">★★★★☆</div>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="review-item">
+                    <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="User" class="review-img">
+                    <div class="review-content">
+                        <h3 class="review-title">Sophie K.</h3>
+                        <p class="review-text">"The journaling feature is my favorite. It's like having a therapist available 24/7. Serenity has taught me so much about self-compassion and emotional awareness."</p>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+                
+                <!-- Review 4 -->
+                <div class="review-item">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User" class="review-img">
+                    <div class="review-content">
+                        <h3 class="review-title">David L.</h3>
+                        <p class="review-text">"I was skeptical about mental health apps, but Serenity exceeded my expectations. The voice feature is incredibly intuitive, and the daily quotes always brighten my day."</p>
+                        <div class="review-rating">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Dots -->
+            <div class="review-nav">
+                <span class="review-dot active" data-index="0"></span>
+                <span class="review-dot" data-index="1"></span>
+                <span class="review-dot" data-index="2"></span>
+                <span class="review-dot" data-index="3"></span>
+            </div>
+        </section>
+
+        <!-- Modals -->
+        <!-- Chat History Modal -->
+        <div class="modal" id="historyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Chat History</h3>
+                    <button class="close-modal" id="closeHistory">&times;</button>
+                </div>
+                <div id="historyContent">
+                    <p>Your conversation history will appear here.</p>
+                    <p><strong>Today:</strong> Hi! I'm feeling a bit anxious today.</p>
+                    <p><strong>Yesterday:</strong> Had a good day today, feeling productive.</p>
+                    <p><strong>May 10:</strong> Tried the breathing exercise, felt much calmer.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Chatbot Settings</h3>
+                    <button class="close-modal" id="closeSettings">&times;</button>
+                </div>
+                <div>
+                    <h4>Theme Color</h4>
+                    <div class="theme-option" data-theme="default">
+                        <div class="theme-color" style="background-color: #003a70;"></div>
+                        <span>Default Blue</span>
+                    </div>
+                    <div class="theme-option" data-theme="calm">
+                        <div class="theme-color" style="background-color: #5a7a9c;"></div>
+                        <span>Calm Gray</span>
+                    </div>
+                    <div class="theme-option" data-theme="warm">
+                        <div class="theme-color" style="background-color: #ff7e5f;"></div>
+                        <span>Warm Orange</span>
+                    </div>
+                    <div class="theme-option" data-theme="nature">
+                        <div class="theme-color" style="background-color: #2e8b57;"></div>
+                        <span>Nature Green</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 25px;">Voice Preferences</h4>
+                    <div style="margin: 15px 0;">
+                        <label>
+                            <input type="checkbox" id="voiceEnabled" checked> Enable voice responses
+                        </label>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <label for="voiceSpeed">Voice Speed:</label>
+                        <input type="range" id="voiceSpeed" min="0.5" max="1.5" step="0.1" value="1">
+                        <span id="speedValue">Normal</span>
+                    </div>
+                    
+                    <button id="saveSettings" style="background-color: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin-top: 20px;">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer will be inserted here by JavaScript -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Function to load external HTML files (header and footer)
+        async function loadHTML(elementId, filePath) {
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${filePath}: ${response.status}`);
+                }
+                const html = await response.text();
+                document.getElementById(elementId).innerHTML = html;
+                
+                // Execute any scripts in the loaded HTML
+                const scripts = document.getElementById(elementId).getElementsByTagName('script');
+                for (let script of scripts) {
+                    eval(script.text);
+                }
+
+                // Ensure header login state is applied even if DOMContentLoaded already fired
+                if (filePath.includes('header.html') && typeof checkLoginStatus === 'function') {
+                    checkLoginStatus();
+                }
+            } catch (error) {
+                console.error(error);
+                document.getElementById(elementId).innerHTML = `<p>Error loading ${filePath}</p>`;
+            }
+        }
+
+        // Load header and footer when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load header and footer from external files
+            loadHTML('header-placeholder', 'header.html');
+            loadHTML('footer-placeholder', 'footer.html');
+            
+            // Initialize the rest of the page functionality
+            initializePage();
+        });
+
+        function initializePage() {
+            function getApiBase() {
+                const origin = window.location.origin || '';
+                const isLocal = origin.includes('127.0.0.1') || origin.includes('localhost');
+                const isLiveServer = origin.includes(':5500');
+
+                if (isLocal && isLiveServer) {
+                    return 'http://localhost:5000/api';
+                }
+
+                if (origin.startsWith('http')) {
+                    return `${origin}/api`;
+                }
+
+                return 'http://localhost:5000/api';
+            }
+
+            const API_BASE = getApiBase();
+            const TOKEN_KEY = 'serenityToken';
+            function getToken() {
+                return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+            }
+
+            async function requestCbtReply(message) {
+                const token = getToken();
+                if (!token) {
+                    return {
+                        reply: "Please sign in so I can personalize support and keep your chat context secure.",
+                        suggestions: ["Sign in from the top-right profile button to continue."],
+                    };
+                }
+
+                try {
+                    const response = await fetch(`${API_BASE}/chat/respond`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ message })
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) {
+                        throw new Error(data.message || 'Chat service unavailable');
+                    }
+
+                    return data;
+                } catch (error) {
+                    return {
+                        reply: "I could not reach the support service right now. Please try again in a moment.",
+                        suggestions: [],
+                    };
+                }
+            }
+
+            // Chatbot functionality
+            const chatWindow = document.getElementById('chatWindow');
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendButton');
+            const voiceToggle = document.getElementById('voiceToggle');
+            const historyBtn = document.getElementById('historyBtn');
+            const settingsBtn = document.getElementById('settingsBtn');
+            
+            // Modal elements
+            const historyModal = document.getElementById('historyModal');
+            const settingsModal = document.getElementById('settingsModal');
+            const closeHistory = document.getElementById('closeHistory');
+            const closeSettings = document.getElementById('closeSettings');
+            
+            // Voice toggle state
+            let voiceEnabled = false;
+            
+            // Send message function
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    const userMessage = document.createElement('div');
+                    userMessage.className = 'message user-message';
+                    userMessage.textContent = message;
+                    chatWindow.appendChild(userMessage);
+                    
+                    // Clear input
+                    chatInput.value = '';
+                    
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message bot-message';
+                    botMessage.textContent = "Thinking...";
+                    chatWindow.appendChild(botMessage);
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+                    const ai = await requestCbtReply(message);
+                    botMessage.textContent = ai.reply || "I am here with you. Tell me more about what is hardest right now.";
+
+                    if (Array.isArray(ai.suggestions) && ai.suggestions.length > 0) {
+                        const list = document.createElement('ul');
+                        list.style.marginTop = '10px';
+                        list.style.paddingLeft = '18px';
+                        ai.suggestions.forEach((item) => {
+                            const li = document.createElement('li');
+                            li.textContent = item;
+                            list.appendChild(li);
+                        });
+                        botMessage.appendChild(list);
+                    }
+                    
+                    // Scroll to bottom
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+                }
+            }
+            
+            // Send message on button click
+            if (sendButton) {
+                sendButton.addEventListener('click', sendMessage);
+            }
+            
+            // Send message on Enter key
+            if (chatInput) {
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+            
+            // Toggle voice input
+            if (voiceToggle) {
+                voiceToggle.addEventListener('click', () => {
+                    voiceEnabled = !voiceEnabled;
+                    if (voiceEnabled) {
+                        voiceToggle.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                        voiceToggle.style.color = 'var(--secondary)';
+                        alert('Voice input enabled. Click again to disable.');
+                    } else {
+                        voiceToggle.innerHTML = '<i class="fas fa-microphone"></i>';
+                        voiceToggle.style.color = '';
+                        alert('Voice input disabled.');
+                    }
+                });
+            }
+            
+            // Open chat history modal
+            if (historyBtn) {
+                historyBtn.addEventListener('click', () => {
+                    if (historyModal) historyModal.style.display = 'flex';
+                });
+            }
+            
+            // Open settings modal
+            if (settingsBtn) {
+                settingsBtn.addEventListener('click', () => {
+                    if (settingsModal) settingsModal.style.display = 'flex';
+                });
+            }
+            
+            // Close modals
+            if (closeHistory) {
+                closeHistory.addEventListener('click', () => {
+                    if (historyModal) historyModal.style.display = 'none';
+                });
+            }
+            
+            if (closeSettings) {
+                closeSettings.addEventListener('click', () => {
+                    if (settingsModal) settingsModal.style.display = 'none';
+                });
+            }
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (historyModal && e.target === historyModal) {
+                    historyModal.style.display = 'none';
+                }
+                if (settingsModal && e.target === settingsModal) {
+                    settingsModal.style.display = 'none';
+                }
+            });
+            
+            // Theme selection
+            const themeOptions = document.querySelectorAll('.theme-option');
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const theme = option.getAttribute('data-theme');
+                    
+                    // Remove any existing theme class
+                    document.body.classList.remove('theme-calm', 'theme-warm', 'theme-nature');
+                    
+                    // Add selected theme class
+                    if (theme !== 'default') {
+                        document.body.classList.add(`theme-${theme}`);
+                    }
+                    
+                    // Update selection visual
+                    themeOptions.forEach(opt => opt.style.backgroundColor = '');
+                    option.style.backgroundColor = 'var(--bg-light)';
+                });
+            });
+            
+            // Voice speed slider
+            const voiceSpeed = document.getElementById('voiceSpeed');
+            const speedValue = document.getElementById('speedValue');
+            
+            if (voiceSpeed && speedValue) {
+                voiceSpeed.addEventListener('input', () => {
+                    const speed = parseFloat(voiceSpeed.value);
+                    if (speed < 0.8) {
+                        speedValue.textContent = 'Slow';
+                    } else if (speed > 1.2) {
+                        speedValue.textContent = 'Fast';
+                    } else {
+                        speedValue.textContent = 'Normal';
+                    }
+                });
+            }
+            
+            // Save settings
+            const saveSettingsBtn = document.getElementById('saveSettings');
+            if (saveSettingsBtn) {
+                saveSettingsBtn.addEventListener('click', () => {
+                    alert('Settings saved successfully!');
+                    if (settingsModal) settingsModal.style.display = 'none';
+                });
+            }
+            
+            // Update daily quote (simulated)
+            const quotes = [
+                {text: '"The secret of getting ahead is getting started."', author: "Mark Twain"},
+                {text: '"You yourself, as much as anybody in the entire universe, deserve your love and affection."', author: "Buddha"},
+                {text: '"It does not matter how slowly you go as long as you do not stop."', author: "Confucius"},
+                {text: '"The only way to do great work is to love what you do."', author: "Steve Jobs"},
+                {text: '"Mental health is not a destination, but a process. It\'s about how you drive, not where you\'re going."', author: "Noam Shpancer"}
+            ];
+            
+            // Change quote daily (based on day of month)
+            const today = new Date().getDate();
+            const quoteIndex = today % quotes.length;
+            const dailyQuote = document.getElementById('dailyQuote');
+            const quoteAuthor = document.getElementById('quoteAuthor');
+            
+            if (dailyQuote && quoteAuthor) {
+                dailyQuote.textContent = quotes[quoteIndex].text;
+                quoteAuthor.textContent = `- ${quotes[quoteIndex].author}`;
+            }
+            
+            // UPDATED: Reviews fade animation functionality
+            const reviewItems = document.querySelectorAll('.review-item');
+            const reviewDots = document.querySelectorAll('.review-dot');
+            let currentReview = 0;
+            const reviewInterval = 4000; // 4 seconds per review
+            
+            function showReview(index) {
+                // Hide all reviews
+                reviewItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Show selected review
+                reviewItems[index].classList.add('active');
+                
+                // Update dots
+                reviewDots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                reviewDots[index].classList.add('active');
+                
+                currentReview = index;
+            }
+            
+            function nextReview() {
+                let nextIndex = (currentReview + 1) % reviewItems.length;
+                showReview(nextIndex);
+            }
+            
+            // Start automatic rotation
+            let reviewTimer = setInterval(nextReview, reviewInterval);
+            
+            // Add click events to dots
+            reviewDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showReview(index);
+                    
+                    // Reset timer when manually clicking
+                    clearInterval(reviewTimer);
+                    reviewTimer = setInterval(nextReview, reviewInterval);
+                });
+            });
+            
+            // Pause on hover
+            const reviewsContainer = document.querySelector('.reviews-container');
+            if (reviewsContainer) {
+                reviewsContainer.addEventListener('mouseenter', () => {
+                    clearInterval(reviewTimer);
+                });
+                
+                reviewsContainer.addEventListener('mouseleave', () => {
+                    reviewTimer = setInterval(nextReview, reviewInterval);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Tracker | Mood & Habit Tracking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-light: #d8e2f0;
+            --secondary: #ff7a9d;
+            --secondary-light: #ffd1dc;
+            --accent: #ffd166;
+            --accent-light: #fff5d9;
+            --success: #6bcf7f;
+            --light: #f8fbff;
+            --light-gray: #e8eff7;
+            --medium-gray: #8ba3c7;
+            --dark: #3a5a8c;
+            --paper-cream: #fffef5;
+            --paper-blue: #f0f7ff;
+            --paper-pink: #fff0f5;
+            --paper-green: #f0fff5;
+            --shadow-light: 0 4px 12px rgba(74, 111, 165, 0.08);
+            --shadow-medium: 0 8px 24px rgba(74, 111, 165, 0.12);
+            --radius: 16px;
+            --radius-large: 20px;
+            
+            /* Mood colors */
+            --mood-1: #6b9bcf; /* Calm */
+            --mood-2: #6bcf7f; /* Happy */
+            --mood-3: #ffd166; /* Neutral */
+            --mood-4: #ff9a76; /* Stressed */
+            --mood-5: #ff7a9d; /* Sad */
+            --mood-6: #b28cff; /* Excited */
+            --mood-7: #ff8cc6; /* Anxious */
+            --mood-8: #4ac7b6; /* Grateful */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary-light) 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0;
+            background-color: white;
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header and Footer Loading Areas */
+        #header-placeholder, #footer-placeholder {
+            width: 100%;
+        }
+
+        .app-header {
+            background: linear-gradient(to right, var(--primary), #5a7fb5);
+            color: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #eaf4ff;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .app-main {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            padding: 0 60px;
+        }
+
+        /* Stats Sidebar */
+        .stats-sidebar {
+            flex: 0 0 280px;
+            background-color: var(--light);
+            padding: 30px;
+            border-right: 1px solid var(--light-gray);
+            overflow-y: auto;
+            max-height: min-content;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .stat-description {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            margin-top: 5px;
+        }
+
+        /* Main Content Area - More space on sides like Serenity Journal */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .content-row {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Mood Tracker Card - Similar to Serenity Journal */
+        .mood-tracker {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 40px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--light-gray);
+        }
+
+        .date-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .current-date {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .date-navigation {
+            display: flex;
+            gap: 10px;
+        }
+
+        .date-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--light);
+            border: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+        }
+
+        .date-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mood-selection {
+            margin-bottom: 30px;
+        }
+
+        .mood-category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .moods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+        }
+
+        .mood-option {
+            background-color: var(--light);
+            border-radius: 12px;
+            padding: 9px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .mood-option:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .mood-option.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .mood-emoji {
+            font-size: 2.5rem;
+        }
+
+        .mood-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .mood-notes {
+            margin-top: 25px;
+        }
+
+        .notes-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .notes-input {
+            width: 100%;
+            height: 140px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--light-gray);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            resize: none;
+            transition: border 0.3s ease;
+            background-color: var(--paper-cream);
+        }
+
+        .notes-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        /* Trackers Section */
+        .trackers-section {
+            width: 100%;
+        }
+
+        .trackers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 1100px) {
+            .trackers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tracker-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            border-left: 5px solid var(--primary);
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease;
+            background-color: var(--paper-cream);
+        }
+
+        .tracker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tracker-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tracker-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .tracker-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tracker-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--light);
+            border: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+        }
+
+        .tracker-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tracker-input-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tracker-input {
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--light-gray);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            flex: 1;
+            min-width: 160px;
+            background-color: white;
+        }
+
+        .tracker-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .tracker-unit {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 70px;
+            font-size: 1.05rem;
+        }
+
+        .tracker-submit {
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .tracker-submit:hover {
+            background-color: var(--dark);
+        }
+
+        .tracker-progress {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .streak-tracker {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .streak-count {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .streak-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .streak-fire {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .add-tracker-btn {
+            grid-column: 1 / -1;
+            padding: 30px;
+            background-color: var(--light);
+            border: 2px dashed var(--medium-gray);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--medium-gray);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .add-tracker-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        /* Reminder */
+        .reminder {
+            background-color: var(--accent-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reminder-text {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        .reminder-close {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+
+        /* Fullscreen Mood Calendar */
+        .mood-calendar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .mood-calendar-overlay.show {
+            display: block;
+        }
+
+        .calendar-header-bar {
+            background: linear-gradient(to right, var(--primary), #5a7fb5);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-close {
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: white;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .calendar-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .calendar-content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .month-navigation {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .current-month {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--dark);
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .calendar-day-header {
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            padding: 18px 0;
+            background-color: var(--primary-light);
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Calendar Day Styling */
+        .calendar-day {
+            aspect-ratio: 1;
+            background-color: var(--light);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 12px;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .calendar-day:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-light);
+        }
+
+        .day-number {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .day-mood {
+            font-size: 2rem;
+        }
+
+        .day-notes {
+            font-size: 0.75rem;
+            color: var(--medium-gray);
+            text-align: center;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .calendar-day.empty {
+            background-color: transparent;
+            cursor: default;
+            border: none;
+        }
+
+        .calendar-day.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .calendar-day.today {
+            border: 3px solid var(--accent);
+        }
+
+        /* Color mapping for mood calendar days */
+        .mood-calm { border-color: var(--mood-1); background-color: rgba(107, 155, 207, 0.15); }
+        .mood-happy { border-color: var(--mood-2); background-color: rgba(107, 207, 127, 0.15); }
+        .mood-neutral { border-color: var(--mood-3); background-color: rgba(255, 209, 102, 0.15); }
+        .mood-stressed { border-color: var(--mood-4); background-color: rgba(255, 154, 118, 0.15); }
+        .mood-sad { border-color: var(--mood-5); background-color: rgba(255, 122, 157, 0.15); }
+        .mood-excited { border-color: var(--mood-6); background-color: rgba(178, 140, 255, 0.15); }
+        .mood-anxious { border-color: var(--mood-7); background-color: rgba(255, 140, 198, 0.15); }
+        .mood-grateful { border-color: var(--mood-8); background-color: rgba(74, 199, 182, 0.15); }
+        .mood-tired { border-color: var(--mood-3); background-color: rgba(255, 209, 102, 0.15); }
+        .mood-angry { border-color: var(--mood-5); background-color: rgba(255, 122, 157, 0.15); }
+        .mood-proud { border-color: var(--mood-2); background-color: rgba(107, 207, 127, 0.15); }
+        .mood-lonely { border-color: var(--mood-5); background-color: rgba(255, 122, 157, 0.15); }
+
+        .mood-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+        }
+
+        .legend-label {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius-large);
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+
+        .tracker-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .tracker-option {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tracker-option:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-light);
+        }
+
+        .option-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .option-name {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .option-desc {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            line-height: 1.5;
+        }
+
+        .customization-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--light-gray);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            background-color: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success);
+            color: white;
+            padding: 18px 28px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            font-size: 1.05rem;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Empty States */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            text-align: center;
+            color: var(--medium-gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--light-gray);
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        @media (max-width: 1024px) {
+            .app-main {
+                flex-direction: column;
+                padding: 0 30px;
+            }
+            
+            .stats-sidebar {
+                flex: 0 0 auto;
+                border-right: none;
+                border-bottom: 1px solid var(--light-gray);
+                padding: 25px;
+            }
+            
+            .main-content {
+                padding: 30px;
+            }
+            
+            .mood-tracker {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-header {
+                padding: 20px 30px;
+            }
+            
+            .app-main {
+                padding: 0 20px;
+            }
+            
+            .main-content {
+                padding: 25px 20px;
+            }
+            
+            .mood-tracker {
+                padding: 25px;
+            }
+            
+            .moods-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .calendar-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header will be loaded here -->
+    <div id="header-placeholder"></div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>Mindful Tracker</h1>
+            </div>
+            <div class="header-controls">
+                <button class="btn btn-secondary" id="viewCalendarBtn">
+                    <i class="fas fa-calendar-alt"></i> View Calendar
+                </button>
+                <button class="btn btn-primary" id="addTrackerBtn">
+                    <i class="fas fa-plus"></i> Add Tracker
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Stats Sidebar -->
+            <aside class="stats-sidebar">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-bar"></i> Tracking Insights
+                </h2>
+                
+                <div class="stats-container" id="statsContainer">
+                    <!-- Stats will be dynamically added here -->
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Mood Tracker Row -->
+                <div class="content-row">
+                    <section class="mood-tracker">
+                        <h2 class="section-title">
+                            <i class="fas fa-smile-beam"></i> Today's Mood
+                        </h2>
+                        
+                        <div class="date-header">
+                            <div class="current-date" id="currentDate">Monday, September 12, 2023</div>
+                            <div class="date-navigation">
+                                <div class="date-btn" id="prevDateBtn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </div>
+                                <div class="date-btn" id="todayBtn">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <div class="date-btn" id="nextDateBtn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mood-selection">
+                            <div class="mood-category">
+                                <h3 class="category-title">
+                                    <i class="fas fa-star"></i> Primary Mood
+                                </h3>
+                                <div class="moods-grid" id="primaryMoods">
+                                    <!-- Primary moods will be dynamically added here -->
+                                </div>
+                            </div>
+                            
+                            <div class="mood-category">
+                                <h3 class="category-title">
+                                    <i class="fas fa-star-half-alt"></i> Secondary Mood (Optional)
+                                </h3>
+                                <div class="moods-grid" id="secondaryMoods">
+                                    <!-- Secondary moods will be dynamically added here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mood-notes">
+                            <label class="notes-label" for="moodNotes">
+                                <i class="fas fa-edit"></i> Notes about your day
+                            </label>
+                            <textarea class="notes-input" id="moodNotes" placeholder="What contributed to your mood today? Any specific events or thoughts you want to remember?"></textarea>
+                        </div>
+                        
+                        <div class="reminder" id="moodReminder">
+                            <div class="reminder-text">
+                                <i class="fas fa-bell"></i> Don't forget to log your mood for today!
+                            </div>
+                            <button class="reminder-close" id="closeMoodReminder">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Trackers Row -->
+                <div class="content-row">
+                    <section class="trackers-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-list-check"></i> Daily Trackers
+                        </h2>
+                        
+                        <div class="trackers-grid" id="trackersGrid">
+                            <!-- Trackers will be dynamically added here -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer will be loaded here -->
+        
+    </div>
+<div id="footer-placeholder"></div>
+    <!-- Fullscreen Mood Calendar -->
+    <div class="mood-calendar-overlay" id="moodCalendarOverlay">
+        <div class="calendar-header-bar">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Mood Calendar</h1>
+            </div>
+            <button class="calendar-close" id="closeCalendarBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="calendar-content">
+            <div class="calendar-controls">
+                <div class="month-navigation">
+                    <button class="btn btn-secondary" id="prevMonthBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="current-month" id="currentMonth">September 2023</div>
+                    <button class="btn btn-secondary" id="nextMonthBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar will be dynamically generated here -->
+            </div>
+            
+            <div class="mood-legend" id="moodLegend">
+                <!-- Mood legend will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tracker Modal -->
+    <div class="modal" id="trackerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Tracker</h2>
+                <button class="close-modal" id="closeTrackerModal">&times;</button>
+            </div>
+            
+            <div class="tracker-options" id="trackerOptions">
+                <!-- Tracker options will be dynamically added here -->
+            </div>
+            
+            <div class="customization-form" id="customizationForm" style="display: none;">
+                <h3 class="category-title" style="margin-bottom: 25px; font-size: 1.5rem;">
+                    <i class="fas fa-cog"></i> Customize Your Tracker
+                </h3>
+                
+                <div class="form-group">
+                    <label class="form-label" for="trackerName">Tracker Name</label>
+                    <input type="text" class="form-input" id="trackerName" placeholder="e.g., Sleep, Water, Exercise">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="trackerUnit">Unit</label>
+                        <input type="text" class="form-input" id="trackerUnit" placeholder="e.g., hours, glasses, calories">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="trackerGoal">Daily Goal</label>
+                        <input type="number" class="form-input" id="trackerGoal" placeholder="e.g., 8, 10, 2000" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="trackerIcon">Icon</label>
+                    <select class="form-input" id="trackerIcon">
+                        <option value="fas fa-bed">Sleep</option>
+                        <option value="fas fa-glass-water">Water</option>
+                        <option value="fas fa-dumbbell">Exercise</option>
+                        <option value="fas fa-apple-alt">Nutrition</option>
+                        <option value="fas fa-book">Reading</option>
+                        <option value="fas fa-walking">Steps</option>
+                        <option value="fas fa-moon">Meditation</option>
+                        <option value="fas fa-pills">Medication</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="trackerColor">Color</label>
+                    <input type="color" class="form-input" id="trackerColor" value="#4a6fa5" style="height: 50px;">
+                </div>
+                
+                <button class="btn btn-primary" id="createTrackerBtn" style="width: 100%; margin-top: 25px; padding: 15px; font-size: 1.1rem;">
+                    <i class="fas fa-check"></i> Create Tracker
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Mood logged successfully!</span>
+    </div>
+
+    <script>
+        async function loadHTMLWithScripts(placeholderId, filePath) {
+            const response = await fetch(filePath);
+            if (!response.ok) {
+                throw new Error(`Failed to load ${filePath}`);
+            }
+
+            const html = await response.text();
+            const placeholder = document.getElementById(placeholderId);
+            if (!placeholder) return;
+
+            placeholder.innerHTML = html;
+            const scripts = placeholder.querySelectorAll("script");
+            scripts.forEach((oldScript) => {
+                const newScript = document.createElement("script");
+                if (oldScript.src) {
+                    newScript.src = oldScript.src;
+                } else {
+                    newScript.textContent = oldScript.textContent;
+                }
+                document.body.appendChild(newScript);
+                document.body.removeChild(newScript);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                await loadHTMLWithScripts("header-placeholder", "header.html");
+            } catch (error) {
+                console.error("Error loading header:", error);
+            }
+
+            try {
+                await loadHTMLWithScripts("footer-placeholder", "footer.html");
+            } catch (error) {
+                console.error("Error loading footer:", error);
+            }
+        });
+
+        function getApiBase() {
+            const origin = window.location.origin || '';
+            const isLocal = origin.includes('127.0.0.1') || origin.includes('localhost');
+            const isLiveServer = origin.includes(':5500');
+
+            if (isLocal && isLiveServer) {
+                return 'http://localhost:5000/api';
+            }
+
+            if (origin.startsWith('http')) {
+                return `${origin}/api`;
+            }
+
+            return 'http://localhost:5000/api';
+        }
+
+        const API_BASE = getApiBase();
+        const TOKEN_KEY = 'serenityToken';
+
+        function getToken() {
+            return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        }
+
+        async function apiRequest(path, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            };
+            if (!headers.Authorization && getToken()) {
+                headers.Authorization = `Bearer ${getToken()}`;
+            }
+
+            const response = await fetch(`${API_BASE}${path}`, {
+                ...options,
+                headers
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || 'Request failed');
+            }
+            return data;
+        }
+
+        // Data storage
+        let trackingData = {
+            moodEntries: {},
+            trackers: [],
+            trackerEntries: {}
+        };
+
+        function loadTrackerDataLocal() {
+            const stored = JSON.parse(localStorage.getItem('mindfulTrackingData')) || {};
+            trackingData.trackers = Array.isArray(stored.trackers) ? stored.trackers : [];
+            trackingData.trackerEntries = stored.trackerEntries || {};
+        }
+
+        function saveTrackerData() {
+            localStorage.setItem('mindfulTrackingData', JSON.stringify({
+                trackers: trackingData.trackers,
+                trackerEntries: trackingData.trackerEntries
+            }));
+        }
+
+        function getTrackerSignature(tracker) {
+            return [
+                (tracker.name || '').trim().toLowerCase(),
+                tracker.type || 'numeric',
+                tracker.unit || '',
+                String(tracker.goal || 0),
+                tracker.icon || '',
+                tracker.color || ''
+            ].join('|');
+        }
+
+        async function ensureDefaultTrackers(existingTrackers) {
+            if (!getToken()) return existingTrackers || [];
+
+            const defaults = trackerTemplates.slice(0, 3);
+            const current = Array.isArray(existingTrackers) ? existingTrackers : [];
+            const existingSignatures = new Set(current.map(getTrackerSignature));
+
+            let createdAny = false;
+            for (const template of defaults) {
+                const templateSignature = getTrackerSignature({
+                    name: template.name,
+                    type: template.type || 'numeric',
+                    unit: template.unit || '',
+                    goal: template.goal || 0,
+                    icon: template.icon || 'fas fa-chart-line',
+                    color: template.color || '#4a6fa5'
+                });
+
+                if (!existingSignatures.has(templateSignature)) {
+                    await apiRequest('/trackers', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            name: template.name,
+                            type: template.type || 'numeric',
+                            unit: template.unit || '',
+                            goal: template.goal || 0,
+                            icon: template.icon || 'fas fa-chart-line',
+                            color: template.color || '#4a6fa5'
+                        })
+                    });
+                    createdAny = true;
+                }
+            }
+
+            if (!createdAny) return current;
+            return apiRequest('/trackers');
+        }
+
+        async function cleanupDuplicateTrackers(trackers, entries) {
+            if (!getToken()) return trackers;
+
+            const entryCountByTracker = {};
+            (entries || []).forEach(entry => {
+                const trackerId = String(entry.tracker);
+                entryCountByTracker[trackerId] = (entryCountByTracker[trackerId] || 0) + 1;
+            });
+
+            const grouped = {};
+            trackers.forEach(tracker => {
+                const key = getTrackerSignature(tracker);
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(tracker);
+            });
+
+            const deletions = [];
+            Object.values(grouped).forEach(group => {
+                if (group.length <= 1) return;
+                group.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+                const extras = group.slice(1);
+                extras.forEach(extra => {
+                    const count = entryCountByTracker[String(extra._id)] || 0;
+                    if (count === 0) {
+                        deletions.push(String(extra._id));
+                    }
+                });
+            });
+
+            if (deletions.length === 0) return trackers;
+
+            for (const trackerId of deletions) {
+                try {
+                    await apiRequest(`/trackers/${trackerId}`, { method: 'DELETE' });
+                } catch (error) {
+                    // Ignore cleanup failures to avoid blocking tracker load.
+                }
+            }
+
+            return apiRequest('/trackers');
+        }
+
+        async function loadTrackerDataFromApi() {
+            if (!getToken()) {
+                loadTrackerDataLocal();
+                return;
+            }
+
+            try {
+                const [initialTrackers, entries] = await Promise.all([
+                    apiRequest('/trackers'),
+                    apiRequest('/trackers/entries')
+                ]);
+                const trackersWithDefaults = await ensureDefaultTrackers(initialTrackers);
+                const trackers = await cleanupDuplicateTrackers(trackersWithDefaults, entries);
+
+                trackingData.trackers = trackers.map(tracker => ({
+                    id: tracker._id,
+                    name: tracker.name,
+                    type: tracker.type || 'numeric',
+                    unit: tracker.unit || '',
+                    goal: tracker.goal || 0,
+                    icon: tracker.icon || 'fas fa-chart-line',
+                    color: tracker.color || '#4a6fa5'
+                }));
+
+                trackingData.trackerEntries = {};
+                entries.forEach(entry => {
+                    const trackerId = entry.tracker;
+                    if (!trackingData.trackerEntries[trackerId]) {
+                        trackingData.trackerEntries[trackerId] = {};
+                    }
+                    const key = entry.dateKey || formatDateKey(new Date(entry.loggedAt));
+                    trackingData.trackerEntries[trackerId][key] = {
+                        date: entry.loggedAt,
+                        value: entry.value
+                    };
+                });
+            } catch (error) {
+                loadTrackerDataLocal();
+            }
+        }
+        
+        let currentDate = new Date();
+        let selectedPrimaryMood = null;
+        let selectedSecondaryMood = null;
+        let selectedTrackerType = null;
+        let currentViewingMonth = new Date().getMonth();
+        let currentViewingYear = new Date().getFullYear();
+        
+        // Mood definitions with CSS class mapping
+        const primaryMoods = [
+            { id: 'happy', name: 'Happy', emoji: '😊', color: 'var(--mood-2)', cssClass: 'mood-happy' },
+            { id: 'calm', name: 'Calm', emoji: '😌', color: 'var(--mood-1)', cssClass: 'mood-calm' },
+            { id: 'neutral', name: 'Neutral', emoji: '😐', color: 'var(--mood-3)', cssClass: 'mood-neutral' },
+            { id: 'stressed', name: 'Stressed', emoji: '😫', color: 'var(--mood-4)', cssClass: 'mood-stressed' },
+            { id: 'sad', name: 'Sad', emoji: '😢', color: 'var(--mood-5)', cssClass: 'mood-sad' },
+            { id: 'excited', name: 'Excited', emoji: '🤩', color: 'var(--mood-6)', cssClass: 'mood-excited' }
+        ];
+
+        const moodIntensityMap = {
+            happy: 8,
+            calm: 7,
+            neutral: 5,
+            stressed: 3,
+            sad: 2,
+            excited: 9,
+            anxious: 3,
+            grateful: 8,
+            tired: 4,
+            angry: 2,
+            proud: 8,
+            lonely: 2
+        };
+
+        function extractSecondary(tags) {
+            if (!Array.isArray(tags)) return null;
+            const match = tags.find(tag => String(tag).startsWith('secondary:'));
+            return match ? String(match).split(':')[1] : null;
+        }
+
+        async function loadMoodEntries() {
+            if (!getToken()) {
+                trackingData.moodEntries = {};
+                return;
+            }
+
+            try {
+                const items = await apiRequest('/moods');
+                const entries = {};
+
+                items.forEach(item => {
+                    const loggedAt = item.loggedAt || item.createdAt;
+                    const dateKey = formatDateKey(new Date(loggedAt));
+                    const itemTime = new Date(loggedAt).getTime();
+                    const existing = entries[dateKey];
+
+                    if (!existing || itemTime > existing._time) {
+                        entries[dateKey] = {
+                            id: item._id,
+                            date: loggedAt,
+                            primary: item.mood || null,
+                            secondary: extractSecondary(item.tags),
+                            notes: item.note || '',
+                            _time: itemTime
+                        };
+                    }
+                });
+
+                Object.keys(entries).forEach(key => {
+                    delete entries[key]._time;
+                });
+
+                trackingData.moodEntries = entries;
+            } catch (error) {
+                trackingData.moodEntries = {};
+                showNotification('Unable to load mood history.');
+            }
+        }
+
+        let moodSaveTimeout = null;
+
+        function queueMoodSave() {
+            if (moodSaveTimeout) {
+                clearTimeout(moodSaveTimeout);
+            }
+            moodSaveTimeout = setTimeout(() => {
+                saveMoodEntry();
+            }, 600);
+        }
+
+        async function saveMoodEntry() {
+            if (!getToken()) {
+                showNotification('Please log in to save your mood.');
+                return;
+            }
+
+            const dateKey = formatDateKey(currentDate);
+            const notes = document.getElementById('moodNotes').value;
+
+            if (!selectedPrimaryMood && !selectedSecondaryMood && notes.trim() === '') {
+                return;
+            }
+
+            const moodId = selectedPrimaryMood || selectedSecondaryMood || 'neutral';
+            const tags = [];
+            if (selectedSecondaryMood) {
+                tags.push(`secondary:${selectedSecondaryMood}`);
+            }
+
+            const payload = {
+                mood: moodId,
+                intensity: moodIntensityMap[moodId] || 5,
+                note: notes,
+                tags,
+                loggedAt: currentDate.toISOString()
+            };
+
+            const existing = trackingData.moodEntries[dateKey];
+
+            try {
+                if (existing && existing.id) {
+                    const updated = await apiRequest(`/moods/${existing.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(payload)
+                    });
+                    trackingData.moodEntries[dateKey] = {
+                        id: updated._id,
+                        date: updated.loggedAt,
+                        primary: selectedPrimaryMood,
+                        secondary: selectedSecondaryMood,
+                        notes
+                    };
+                } else {
+                    const created = await apiRequest('/moods', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    trackingData.moodEntries[dateKey] = {
+                        id: created._id,
+                        date: created.loggedAt,
+                        primary: selectedPrimaryMood,
+                        secondary: selectedSecondaryMood,
+                        notes
+                    };
+                }
+            } catch (error) {
+                showNotification(error.message || 'Unable to save mood.');
+            }
+        }
+        
+        const secondaryMoods = [
+            { id: 'anxious', name: 'Anxious', emoji: '😰', color: 'var(--mood-7)', cssClass: 'mood-anxious' },
+            { id: 'grateful', name: 'Grateful', emoji: '🙏', color: 'var(--mood-8)', cssClass: 'mood-grateful' },
+            { id: 'tired', name: 'Tired', emoji: '😴', color: 'var(--mood-3)', cssClass: 'mood-tired' },
+            { id: 'angry', name: 'Angry', emoji: '😠', color: 'var(--mood-5)', cssClass: 'mood-angry' },
+            { id: 'proud', name: 'Proud', emoji: '😌', color: 'var(--mood-2)', cssClass: 'mood-proud' },
+            { id: 'lonely', name: 'Lonely', emoji: '🥺', color: 'var(--mood-5)', cssClass: 'mood-lonely' }
+        ];
+        
+        // Default tracker templates
+        const trackerTemplates = [
+            {
+                id: 'sleep',
+                name: 'Sleep Tracker',
+                icon: 'fas fa-bed',
+                color: '#4a6fa5',
+                description: 'Track your sleep duration and quality',
+                unit: 'hours',
+                goal: 8,
+                type: 'numeric'
+            },
+            {
+                id: 'water',
+                name: 'Water Intake',
+                icon: 'fas fa-glass-water',
+                color: '#6b9bcf',
+                description: 'Track how much water you drink daily',
+                unit: 'glasses',
+                goal: 8,
+                type: 'numeric'
+            },
+            {
+                id: 'exercise',
+                name: 'Exercise',
+                icon: 'fas fa-dumbbell',
+                color: '#6bcf7f',
+                description: 'Track your exercise routine',
+                unit: 'minutes',
+                goal: 30,
+                type: 'numeric'
+            },
+            {
+                id: 'calories',
+                name: 'Calorie Tracker',
+                icon: 'fas fa-apple-alt',
+                color: '#ff7a9d',
+                description: 'Track your daily calorie intake',
+                unit: 'calories',
+                goal: 2000,
+                type: 'numeric'
+            },
+            {
+                id: 'meditation',
+                name: 'Meditation',
+                icon: 'fas fa-moon',
+                color: '#b28cff',
+                description: 'Track your meditation practice',
+                unit: 'minutes',
+                goal: 10,
+                type: 'numeric'
+            },
+            {
+                id: 'streak',
+                name: 'Habit Streak',
+                icon: 'fas fa-fire',
+                color: '#ffd166',
+                description: 'Track a daily habit with a streak counter',
+                unit: 'days',
+                goal: 1,
+                type: 'streak'
+            }
+        ];
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadTrackerDataFromApi();
+            
+            // Set current date display
+            updateDateDisplay();
+            
+            // Load mood selections
+            loadMoodOptions();
+            
+            // Load existing trackers
+            loadTrackers();
+            
+            // Load mood entries from API, then load today's mood
+            await loadMoodEntries();
+            loadTodayMood();
+            
+            // Load statistics
+            loadStats();
+            
+            // Check for reminders
+            checkReminders();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize tracker modal options
+            initTrackerOptions();
+        });
+        
+        // Function to load HTML from external files
+        function loadHTML(elementId, filePath) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            // In a real implementation, this would fetch the file
+            // For this example, we'll simulate it
+            console.log(`Loading ${filePath} into #${elementId}`);
+            
+            // Simulate loading with a simple placeholder
+            if (elementId === 'header-placeholder') {
+                element.innerHTML = `
+                    <div style="background: linear-gradient(to right, var(--primary), #5a7fb5); color: white; padding: 20px; text-align: center; font-weight: 600;">
+                        <p>Header loaded from header.html</p>
+                    </div>
+                `;
+            } else if (elementId === 'footer-placeholder') {
+                element.innerHTML = `
+                    <div style="background-color: var(--light); color: var(--medium-gray); padding: 20px; text-align: center; border-top: 1px solid var(--light-gray); font-size: 0.9rem;">
+                        <p>Footer loaded from footer.html | Mindful Tracker &copy; 2023</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Date navigation
+            document.getElementById('prevDateBtn').addEventListener('click', () => navigateDate(-1));
+            document.getElementById('nextDateBtn').addEventListener('click', () => navigateDate(1));
+            document.getElementById('todayBtn').addEventListener('click', goToToday);
+            
+            // Mood notes auto-save
+            document.getElementById('moodNotes').addEventListener('input', autoSaveMood);
+            
+            // Tracker buttons
+            document.getElementById('addTrackerBtn').addEventListener('click', showTrackerModal);
+            document.getElementById('closeTrackerModal').addEventListener('click', hideTrackerModal);
+            document.getElementById('createTrackerBtn').addEventListener('click', createTracker);
+            
+            // Calendar buttons
+            document.getElementById('viewCalendarBtn').addEventListener('click', showCalendar);
+            document.getElementById('closeCalendarBtn').addEventListener('click', hideCalendar);
+            document.getElementById('prevMonthBtn').addEventListener('click', () => navigateMonth(-1));
+            document.getElementById('nextMonthBtn').addEventListener('click', () => navigateMonth(1));
+            
+            // Reminder close button
+            document.getElementById('closeMoodReminder').addEventListener('click', () => {
+                document.getElementById('moodReminder').style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            document.getElementById('trackerModal').addEventListener('click', function(e) {
+                if (e.target === this) hideTrackerModal();
+            });
+        }
+        
+        // Load mood options into the UI
+        function loadMoodOptions() {
+            const primaryMoodsContainer = document.getElementById('primaryMoods');
+            const secondaryMoodsContainer = document.getElementById('secondaryMoods');
+            
+            primaryMoodsContainer.innerHTML = '';
+            secondaryMoodsContainer.innerHTML = '';
+            
+            // Add primary moods
+            primaryMoods.forEach(mood => {
+                const moodElement = document.createElement('div');
+                moodElement.className = 'mood-option';
+                moodElement.dataset.moodId = mood.id;
+                moodElement.dataset.moodType = 'primary';
+                
+                moodElement.innerHTML = `
+                    <div class="mood-emoji">${mood.emoji}</div>
+                    <div class="mood-name">${mood.name}</div>
+                `;
+                
+                moodElement.addEventListener('click', () => selectMood(mood.id, 'primary'));
+                primaryMoodsContainer.appendChild(moodElement);
+            });
+            
+            // Add secondary moods
+            secondaryMoods.forEach(mood => {
+                const moodElement = document.createElement('div');
+                moodElement.className = 'mood-option';
+                moodElement.dataset.moodId = mood.id;
+                moodElement.dataset.moodType = 'secondary';
+                
+                moodElement.innerHTML = `
+                    <div class="mood-emoji">${mood.emoji}</div>
+                    <div class="mood-name">${mood.name}</div>
+                `;
+                
+                moodElement.addEventListener('click', () => selectMood(mood.id, 'secondary'));
+                secondaryMoodsContainer.appendChild(moodElement);
+            });
+        }
+        
+        // Select a mood (primary or secondary)
+        function selectMood(moodId, type) {
+            const allMoodOptions = document.querySelectorAll('.mood-option');
+            
+            // Deselect all moods of the same type
+            allMoodOptions.forEach(option => {
+                if (option.dataset.moodType === type) {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // Select the clicked mood
+            const selectedOption = document.querySelector(`.mood-option[data-mood-id="${moodId}"][data-mood-type="${type}"]`);
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+                
+                if (type === 'primary') {
+                    selectedPrimaryMood = moodId;
+                } else {
+                    selectedSecondaryMood = moodId;
+                }
+                
+                // Auto-save mood selection
+                autoSaveMood();
+                showNotification(`${type === 'primary' ? 'Primary' : 'Secondary'} mood selected: ${getMoodName(moodId)}`);
+            }
+        }
+        
+        // Get mood name by ID
+        function getMoodName(moodId) {
+            const allMoods = [...primaryMoods, ...secondaryMoods];
+            const mood = allMoods.find(m => m.id === moodId);
+            return mood ? mood.name : '';
+        }
+        
+        // Get mood emoji by ID
+        function getMoodEmoji(moodId) {
+            const allMoods = [...primaryMoods, ...secondaryMoods];
+            const mood = allMoods.find(m => m.id === moodId);
+            return mood ? mood.emoji : '';
+        }
+        
+        // Get mood color by ID
+        function getMoodColor(moodId) {
+            const allMoods = [...primaryMoods, ...secondaryMoods];
+            const mood = allMoods.find(m => m.id === moodId);
+            return mood ? mood.color : 'var(--light-gray)';
+        }
+        
+        // Get mood CSS class by ID
+        function getMoodCssClass(moodId) {
+            const allMoods = [...primaryMoods, ...secondaryMoods];
+            const mood = allMoods.find(m => m.id === moodId);
+            return mood ? mood.cssClass : '';
+        }
+        
+        // Update date display
+        function updateDateDisplay() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = currentDate.toLocaleDateString('en-US', options);
+        }
+        
+        // Navigate to previous/next day
+        function navigateDate(direction) {
+            currentDate.setDate(currentDate.getDate() + direction);
+            updateDateDisplay();
+            loadTodayMood();
+            loadTrackers(); // Reload trackers for the new date
+        }
+        
+        // Go to today's date
+        function goToToday() {
+            currentDate = new Date();
+            updateDateDisplay();
+            loadTodayMood();
+            loadTrackers(); // Reload trackers for today
+        }
+        
+        // Load today's mood from storage
+        function loadTodayMood() {
+            const dateKey = formatDateKey(currentDate);
+            const moodEntry = trackingData.moodEntries[dateKey];
+            
+            // Reset selections
+            selectedPrimaryMood = null;
+            selectedSecondaryMood = null;
+            
+            const allMoodOptions = document.querySelectorAll('.mood-option');
+            allMoodOptions.forEach(option => option.classList.remove('selected'));
+            
+            // Load notes
+            document.getElementById('moodNotes').value = '';
+            
+            if (moodEntry) {
+                // Select primary mood if exists
+                if (moodEntry.primary) {
+                    selectedPrimaryMood = moodEntry.primary;
+                    const primaryOption = document.querySelector(`.mood-option[data-mood-id="${moodEntry.primary}"][data-mood-type="primary"]`);
+                    if (primaryOption) primaryOption.classList.add('selected');
+                }
+                
+                // Select secondary mood if exists
+                if (moodEntry.secondary) {
+                    selectedSecondaryMood = moodEntry.secondary;
+                    const secondaryOption = document.querySelector(`.mood-option[data-mood-id="${moodEntry.secondary}"][data-mood-type="secondary"]`);
+                    if (secondaryOption) secondaryOption.classList.add('selected');
+                }
+                
+                // Load notes
+                if (moodEntry.notes) {
+                    document.getElementById('moodNotes').value = moodEntry.notes;
+                }
+            }
+        }
+        
+        // Auto-save mood data
+        function autoSaveMood() {
+            const dateKey = formatDateKey(currentDate);
+            const notes = document.getElementById('moodNotes').value;
+            
+            // Only save if we have at least a mood or notes
+            if (selectedPrimaryMood || selectedSecondaryMood || notes.trim() !== '') {
+                const existingId = trackingData.moodEntries[dateKey]?.id;
+                trackingData.moodEntries[dateKey] = {
+                    id: existingId,
+                    date: currentDate.toISOString(),
+                    primary: selectedPrimaryMood,
+                    secondary: selectedSecondaryMood,
+                    notes: notes
+                };
+                
+                queueMoodSave();
+                
+                // Update calendar if visible
+                if (document.getElementById('moodCalendarOverlay').classList.contains('show')) {
+                    generateCalendar();
+                }
+                
+                // Update stats
+                loadStats();
+            }
+        }
+        
+        // Load trackers from storage for the current date
+        function loadTrackers() {
+            const trackersGrid = document.getElementById('trackersGrid');
+            trackersGrid.innerHTML = '';
+            
+            // Add the "Add Tracker" button
+            const addButton = document.createElement('div');
+            addButton.className = 'add-tracker-btn';
+            addButton.id = 'addTrackerBtnMain';
+            addButton.innerHTML = `
+                <i class="fas fa-plus-circle" style="font-size: 2.5rem;"></i>
+                <span>Add New Tracker</span>
+            `;
+            addButton.addEventListener('click', showTrackerModal);
+            trackersGrid.appendChild(addButton);
+            
+            if (trackingData.trackers.length === 0) {
+                return;
+            }
+
+            trackingData.trackers.forEach(tracker => {
+                addTrackerToUI(tracker);
+            });
+        }
+
+        // Add a tracker to the UI for the current date
+        function addTrackerToUI(tracker) {
+            const trackersGrid = document.getElementById('trackersGrid');
+            
+            // Remove the "Add Tracker" button temporarily
+            const addButton = document.getElementById('addTrackerBtnMain');
+            if (addButton) {
+                addButton.remove();
+            }
+            
+            const trackerCard = document.createElement('div');
+            trackerCard.className = 'tracker-card';
+            trackerCard.dataset.trackerId = tracker.id;
+            
+            // Get entry for the current date for this tracker
+            const dateKey = formatDateKey(currentDate);
+            const trackerEntries = trackingData.trackerEntries[tracker.id] || {};
+            const currentEntry = trackerEntries[dateKey];
+            const currentValue = currentEntry ? currentEntry.value : 0;
+            
+            // Calculate progress percentage
+            const progressPercent = tracker.goal > 0 ? Math.min(100, (currentValue / tracker.goal) * 100) : 0;
+            
+            // Determine if streak tracker
+            const isStreakTracker = tracker.type === 'streak';
+            
+            // Calculate streak
+            let streak = 0;
+            if (isStreakTracker) {
+                streak = calculateStreak(tracker.id);
+            }
+            
+            trackerCard.innerHTML = `
+                <div class="tracker-header">
+                    <div class="tracker-title">
+                        <div class="tracker-icon" style="background-color: ${tracker.color}">
+                            <i class="${tracker.icon}"></i>
+                        </div>
+                        ${tracker.name}
+                    </div>
+                    <div class="tracker-controls">
+                        <div class="tracker-btn delete-tracker" title="Delete Tracker">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <div class="tracker-btn edit-tracker" title="Edit Tracker">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                ${isStreakTracker ? `
+                    <div class="streak-tracker">
+                        <div class="streak-count">${streak}</div>
+                        <div class="streak-label">day streak</div>
+                        <div class="streak-fire">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="tracker-input-area">
+                        <button class="tracker-submit mark-streak-btn" style="flex: 1;">
+                            ${currentValue ? '<i class="fas fa-check"></i> Completed' : '<i class="fas fa-plus"></i> Mark as Done'}
+                        </button>
+                    </div>
+                ` : `
+                    <div class="tracker-input-area">
+                        <input type="number" class="tracker-input tracker-value-input" placeholder="Enter amount" value="${currentValue || ''}" min="0" step="${tracker.unit === 'hours' ? '0.5' : '1'}">
+                        <div class="tracker-unit">${tracker.unit}</div>
+                        <button class="tracker-submit save-tracker-btn">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                    </div>
+                    <div class="tracker-progress">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>${currentValue} / ${tracker.goal} ${tracker.unit}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                        </div>
+                    </div>
+                `}
+            `;
+            
+            trackersGrid.appendChild(trackerCard);
+            
+            // Re-add the "Add Tracker" button at the end
+            trackersGrid.appendChild(addButton);
+            
+            // Add event listeners for this tracker
+            const saveBtn = trackerCard.querySelector('.save-tracker-btn');
+            const markStreakBtn = trackerCard.querySelector('.mark-streak-btn');
+            const deleteBtn = trackerCard.querySelector('.delete-tracker');
+            const editBtn = trackerCard.querySelector('.edit-tracker');
+            const valueInput = trackerCard.querySelector('.tracker-value-input');
+            
+            if (saveBtn) {
+                saveBtn.addEventListener('click', () => saveTrackerValue(tracker.id));
+            }
+            
+            if (markStreakBtn) {
+                markStreakBtn.addEventListener('click', () => toggleStreak(tracker.id));
+            }
+            
+            if (valueInput) {
+                valueInput.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') saveTrackerValue(tracker.id);
+                });
+            }
+            
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', () => deleteTracker(tracker.id));
+            }
+            
+            if (editBtn) {
+                editBtn.addEventListener('click', () => editTracker(tracker.id));
+            }
+        }
+        
+        async function upsertTrackerEntry(trackerId, value) {
+            if (!getToken()) {
+                showNotification('Please log in to save tracker data.');
+                return null;
+            }
+
+            const dateKey = formatDateKey(currentDate);
+            try {
+                return await apiRequest('/trackers/entries', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        trackerId,
+                        value,
+                        loggedAt: currentDate.toISOString(),
+                        dateKey
+                    })
+                });
+            } catch (error) {
+                showNotification('Unable to save tracker data.');
+                return null;
+            }
+        }
+
+        // Save tracker value for current date
+        async function saveTrackerValue(trackerId) {
+            const trackerCard = document.querySelector(`.tracker-card[data-tracker-id="${trackerId}"]`);
+            const valueInput = trackerCard.querySelector('.tracker-value-input');
+            let value = parseFloat(valueInput.value) || 0;
+            
+            const tracker = trackingData.trackers.find(t => t.id === trackerId);
+            if (!tracker) return;
+            
+            const dateKey = formatDateKey(currentDate);
+            
+            // Initialize tracker entries if needed
+            if (!trackingData.trackerEntries[trackerId]) {
+                trackingData.trackerEntries[trackerId] = {};
+            }
+            
+            // Save the entry
+            trackingData.trackerEntries[trackerId][dateKey] = {
+                date: currentDate.toISOString(),
+                value: value
+            };
+            
+            saveToLocalStorage();
+            await upsertTrackerEntry(trackerId, value);
+            
+            // Update the UI
+            const progressPercent = tracker.goal > 0 ? Math.min(100, (value / tracker.goal) * 100) : 0;
+            trackerCard.querySelector('.progress-fill').style.width = `${progressPercent}%`;
+            trackerCard.querySelector('.progress-label span:last-child').textContent = `${value} / ${tracker.goal} ${tracker.unit}`;
+            
+            showNotification(`${tracker.name} updated: ${value} ${tracker.unit}`);
+            
+            // Update stats
+            loadStats();
+        }
+        
+        // Toggle streak completion for current date
+        async function toggleStreak(trackerId) {
+            const trackerCard = document.querySelector(`.tracker-card[data-tracker-id="${trackerId}"]`);
+            const dateKey = formatDateKey(currentDate);
+            
+            // Initialize tracker entries if needed
+            if (!trackingData.trackerEntries[trackerId]) {
+                trackingData.trackerEntries[trackerId] = {};
+            }
+            
+            const currentEntry = trackingData.trackerEntries[trackerId][dateKey];
+            const isCompleted = currentEntry && currentEntry.value === 1;
+            
+            // Toggle completion
+            trackingData.trackerEntries[trackerId][dateKey] = {
+                date: currentDate.toISOString(),
+                value: isCompleted ? 0 : 1
+            };
+            
+            saveToLocalStorage();
+            await upsertTrackerEntry(trackerId, isCompleted ? 0 : 1);
+            
+            // Update the UI
+            const markStreakBtn = trackerCard.querySelector('.mark-streak-btn');
+            const streakCount = trackerCard.querySelector('.streak-count');
+            
+            if (isCompleted) {
+                markStreakBtn.innerHTML = '<i class="fas fa-plus"></i> Mark as Done';
+            } else {
+                markStreakBtn.innerHTML = '<i class="fas fa-check"></i> Completed';
+            }
+            
+            // Update streak count
+            const newStreak = calculateStreak(trackerId);
+            streakCount.textContent = newStreak;
+            
+            showNotification(isCompleted ? 'Habit reset' : 'Habit marked as completed!');
+            
+            // Update stats
+            loadStats();
+        }
+        
+        // Calculate streak for a tracker
+        function calculateStreak(trackerId) {
+            const entries = trackingData.trackerEntries[trackerId] || {};
+            const dates = Object.keys(entries).sort();
+            
+            if (dates.length === 0) return 0;
+            
+            let streak = 0;
+            let checkDate = new Date(currentDate); // Start from the currently selected date
+            
+            // Check backwards from selected date
+            for (let i = 0; i < 365; i++) { // Check up to a year
+                const dateKey = formatDateKey(checkDate);
+                
+                if (entries[dateKey] && entries[dateKey].value > 0) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+        
+        // Initialize tracker options in modal
+        function initTrackerOptions() {
+            const trackerOptionsContainer = document.getElementById('trackerOptions');
+            trackerOptionsContainer.innerHTML = '';
+            
+            trackerTemplates.forEach(template => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'tracker-option';
+                optionElement.dataset.trackerType = template.id;
+                
+                optionElement.innerHTML = `
+                    <div class="option-icon" style="background-color: ${template.color}">
+                        <i class="${template.icon}"></i>
+                    </div>
+                    <div class="option-name">${template.name}</div>
+                    <div class="option-desc">${template.description}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectTrackerTemplate(template));
+                trackerOptionsContainer.appendChild(optionElement);
+            });
+        }
+        
+        // Select a tracker template
+        function selectTrackerTemplate(template) {
+            selectedTrackerType = template;
+            
+            // Show customization form
+            document.getElementById('customizationForm').style.display = 'block';
+            
+            // Pre-fill form with template values
+            document.getElementById('trackerName').value = template.name;
+            document.getElementById('trackerUnit').value = template.unit;
+            document.getElementById('trackerGoal').value = template.goal;
+            document.getElementById('trackerIcon').value = template.icon;
+            document.getElementById('trackerColor').value = template.color;
+            
+            // Scroll to form
+            document.getElementById('customizationForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show tracker modal
+        function showTrackerModal() {
+            document.getElementById('trackerModal').classList.add('show');
+            document.getElementById('customizationForm').style.display = 'none';
+            selectedTrackerType = null;
+        }
+        
+        // Hide tracker modal
+        function hideTrackerModal() {
+            document.getElementById('trackerModal').classList.remove('show');
+        }
+        
+        // Create a new tracker
+        async function createTracker() {
+            const name = document.getElementById('trackerName').value.trim();
+            const unit = document.getElementById('trackerUnit').value.trim();
+            const goal = parseInt(document.getElementById('trackerGoal').value) || 0;
+            const icon = document.getElementById('trackerIcon').value;
+            const color = document.getElementById('trackerColor').value;
+            
+            if (!name) {
+                showNotification('Please enter a tracker name');
+                return;
+            }
+            
+            const newTracker = {
+                id: null,
+                name: name,
+                icon: icon,
+                color: color,
+                unit: unit,
+                goal: goal,
+                type: selectedTrackerType ? selectedTrackerType.type : 'numeric'
+            };
+            
+            if (getToken()) {
+                try {
+                    const created = await apiRequest('/trackers', {
+                        method: 'POST',
+                        body: JSON.stringify(newTracker)
+                    });
+                    newTracker.id = created._id;
+                    trackingData.trackers.push(newTracker);
+                } catch (error) {
+                    showNotification('Unable to create tracker.');
+                    return;
+                }
+            } else {
+                newTracker.id = 'tracker_' + Date.now();
+                trackingData.trackers.push(newTracker);
+                saveToLocalStorage();
+            }
+            
+            // Add to UI
+            addTrackerToUI(newTracker);
+            
+            // Hide modal and show notification
+            hideTrackerModal();
+            showNotification(`New tracker "${name}" created!`);
+            
+            // Update stats
+            loadStats();
+        }
+        
+        // Delete a tracker
+        async function deleteTracker(trackerId) {
+            if (!confirm('Are you sure you want to delete this tracker? All tracking data will be lost.')) {
+                return;
+            }
+            
+            // Remove from trackers array
+            trackingData.trackers = trackingData.trackers.filter(t => t.id !== trackerId);
+            
+            // Remove from tracker entries
+            delete trackingData.trackerEntries[trackerId];
+            
+            saveToLocalStorage();
+            if (getToken()) {
+                try {
+                    await apiRequest(`/trackers/${trackerId}`, { method: 'DELETE' });
+                } catch (error) {
+                    showNotification('Unable to delete tracker.');
+                }
+            }
+            
+            // Remove from UI
+            const trackerCard = document.querySelector(`.tracker-card[data-tracker-id="${trackerId}"]`);
+            if (trackerCard) {
+                trackerCard.remove();
+            }
+            
+            showNotification('Tracker deleted');
+            
+            // Update stats
+            loadStats();
+        }
+        
+        // Edit a tracker
+        async function editTracker(trackerId) {
+            const tracker = trackingData.trackers.find(t => t.id === trackerId);
+            if (!tracker) return;
+            
+            // For simplicity, we'll just delete and recreate with same ID
+            // In a more complex implementation, you'd have a proper edit form
+            const newName = prompt('Enter new name for tracker:', tracker.name);
+            if (!newName) return;
+            
+            const newGoal = prompt('Enter new daily goal:', tracker.goal);
+            if (!newGoal) return;
+            
+            tracker.name = newName;
+            tracker.goal = parseInt(newGoal) || tracker.goal;
+            
+            saveToLocalStorage();
+            if (getToken()) {
+                try {
+                    await apiRequest(`/trackers/${trackerId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({ name: tracker.name, goal: tracker.goal })
+                    });
+                } catch (error) {
+                    showNotification('Unable to update tracker.');
+                }
+            }
+            
+            // Reload trackers
+            loadTrackers();
+            showNotification('Tracker updated');
+        }
+        
+        // Show fullscreen mood calendar
+        function showCalendar() {
+            document.getElementById('moodCalendarOverlay').classList.add('show');
+            generateCalendar();
+        }
+        
+        // Hide fullscreen mood calendar
+        function hideCalendar() {
+            document.getElementById('moodCalendarOverlay').classList.remove('show');
+        }
+        
+        // Navigate to previous/next month in calendar
+        function navigateMonth(direction) {
+            currentViewingMonth += direction;
+            
+            // Handle year wrap-around
+            if (currentViewingMonth < 0) {
+                currentViewingMonth = 11;
+                currentViewingYear--;
+            } else if (currentViewingMonth > 11) {
+                currentViewingMonth = 0;
+                currentViewingYear++;
+            }
+            
+            generateCalendar();
+        }
+        
+        // Generate the mood calendar with colored borders
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentMonthElement = document.getElementById('currentMonth');
+            const moodLegend = document.getElementById('moodLegend');
+            
+            // Clear previous calendar
+            calendarGrid.innerHTML = '';
+            moodLegend.innerHTML = '';
+            
+            // Set current month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            currentMonthElement.textContent = `${monthNames[currentViewingMonth]} ${currentViewingYear}`;
+            
+            // Get first day of month and total days
+            const firstDay = new Date(currentViewingYear, currentViewingMonth, 1);
+            const lastDay = new Date(currentViewingYear, currentViewingMonth + 1, 0);
+            const totalDays = lastDay.getDate();
+            const startingDay = firstDay.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            
+            // Add day headers
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Add empty cells for days before the first of the month
+            for (let i = 0; i < startingDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendarGrid.appendChild(emptyDay);
+            }
+            
+            // Add cells for each day of the month
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() === currentViewingMonth && today.getFullYear() === currentViewingYear;
+            
+            for (let day = 1; day <= totalDays; day++) {
+                const dayDate = new Date(currentViewingYear, currentViewingMonth, day);
+                const dateKey = formatDateKey(dayDate);
+                const moodEntry = trackingData.moodEntries[dateKey];
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                // Highlight today
+                if (isCurrentMonth && day === today.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Add mood data if exists
+                if (moodEntry && moodEntry.primary) {
+                    const moodEmoji = getMoodEmoji(moodEntry.primary);
+                    const moodCssClass = getMoodCssClass(moodEntry.primary);
+                    
+                    // Add the mood-specific CSS class for border and background
+                    dayElement.classList.add(moodCssClass);
+                    
+                    dayElement.innerHTML = `
+                        <div class="day-number">${day}</div>
+                        <div class="day-mood">${moodEmoji}</div>
+                        ${moodEntry.notes ? `<div class="day-notes" title="${moodEntry.notes}">${moodEntry.notes.substring(0, 15)}${moodEntry.notes.length > 15 ? '...' : ''}</div>` : ''}
+                    `;
+                } else {
+                    dayElement.innerHTML = `<div class="day-number">${day}</div>`;
+                }
+                
+                // Add click event to view/edit mood for that day
+                dayElement.addEventListener('click', () => {
+                    currentDate = dayDate;
+                    updateDateDisplay();
+                    loadTodayMood();
+                    loadTrackers(); // Load trackers for the selected date
+                    hideCalendar();
+                    document.querySelector('.mood-tracker').scrollIntoView({ behavior: 'smooth' });
+                });
+                
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // Generate mood legend
+            const allMoods = [...primaryMoods, ...secondaryMoods];
+            allMoods.forEach(mood => {
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                
+                legendItem.innerHTML = `
+                    <div class="legend-color" style="background-color: ${mood.color}"></div>
+                    <div class="legend-label">${mood.name} ${mood.emoji}</div>
+                `;
+                
+                moodLegend.appendChild(legendItem);
+            });
+        }
+        
+        // Load statistics into sidebar
+        function loadStats() {
+            const statsContainer = document.getElementById('statsContainer');
+            statsContainer.innerHTML = '';
+            
+            // Calculate mood stats
+            const moodEntries = Object.values(trackingData.moodEntries);
+            const totalMoodEntries = moodEntries.length;
+            
+            // Count each primary mood
+            const moodCounts = {};
+            moodEntries.forEach(entry => {
+                if (entry.primary) {
+                    moodCounts[entry.primary] = (moodCounts[entry.primary] || 0) + 1;
+                }
+            });
+            
+            // Find most common mood
+            let mostCommonMood = 'None';
+            let maxCount = 0;
+            Object.keys(moodCounts).forEach(moodId => {
+                if (moodCounts[moodId] > maxCount) {
+                    maxCount = moodCounts[moodId];
+                    mostCommonMood = getMoodName(moodId);
+                }
+            });
+            
+            // Calculate tracker completion stats for current date
+            const totalTrackers = trackingData.trackers.length;
+            let completedToday = 0;
+            const dateKey = formatDateKey(currentDate);
+            
+            trackingData.trackers.forEach(tracker => {
+                const entries = trackingData.trackerEntries[tracker.id] || {};
+                const todayEntry = entries[dateKey];
+                
+                if (todayEntry) {
+                    if (tracker.type === 'streak') {
+                        if (todayEntry.value > 0) completedToday++;
+                    } else {
+                        if (todayEntry.value >= tracker.goal) completedToday++;
+                    }
+                }
+            });
+            
+            // Calculate average mood (assign numeric values)
+            const moodValues = {
+                'sad': 1, 'stressed': 2, 'anxious': 2, 'angry': 2,
+                'neutral': 3, 'tired': 3, 'lonely': 2,
+                'calm': 4, 'grateful': 4, 'proud': 4,
+                'happy': 5, 'excited': 5
+            };
+            
+            let totalMoodValue = 0;
+            let moodEntriesWithValue = 0;
+            
+            moodEntries.forEach(entry => {
+                if (entry.primary && moodValues[entry.primary]) {
+                    totalMoodValue += moodValues[entry.primary];
+                    moodEntriesWithValue++;
+                }
+            });
+            
+            const averageMoodValue = moodEntriesWithValue > 0 ? (totalMoodValue / moodEntriesWithValue).toFixed(1) : 0;
+            
+            // Create stat cards
+            const stats = [
+                {
+                    title: 'Mood Entries',
+                    value: totalMoodEntries,
+                    icon: 'fas fa-smile',
+                    color: 'var(--primary)',
+                    description: 'Total days tracked'
+                },
+                {
+                    title: 'Avg. Mood',
+                    value: averageMoodValue,
+                    icon: 'fas fa-chart-line',
+                    color: 'var(--secondary)',
+                    description: '1 = Sad, 5 = Happy'
+                },
+                {
+                    title: 'Common Mood',
+                    value: mostCommonMood,
+                    icon: 'fas fa-star',
+                    color: 'var(--accent)',
+                    description: 'Your most frequent mood'
+                },
+                {
+                    title: 'Current Progress',
+                    value: `${completedToday}/${totalTrackers}`,
+                    icon: 'fas fa-check-circle',
+                    color: 'var(--success)',
+                    description: 'Trackers completed'
+                }
+            ];
+            
+            stats.forEach(stat => {
+                const statCard = document.createElement('div');
+                statCard.className = 'stat-card';
+                
+                statCard.innerHTML = `
+                    <div class="stat-icon" style="background-color: ${stat.color}">
+                        <i class="${stat.icon}"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-label">${stat.title}</div>
+                        <div class="stat-description">${stat.description}</div>
+                    </div>
+                `;
+                
+                statsContainer.appendChild(statCard);
+            });
+        }
+        
+        // Check for reminders
+        function checkReminders() {
+            const dateKey = formatDateKey(new Date());
+            const moodEntry = trackingData.moodEntries[dateKey];
+            
+            // Show mood reminder if no mood logged today
+            if (!moodEntry || !moodEntry.primary) {
+                document.getElementById('moodReminder').style.display = 'flex';
+            } else {
+                document.getElementById('moodReminder').style.display = 'none';
+            }
+        }
+        
+        // Format date as YYYY-MM-DD key
+        function formatDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        // Save tracker data to localStorage (fallback only)
+        function saveToLocalStorage() {
+            if (!getToken()) {
+                saveTrackerData();
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = message;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

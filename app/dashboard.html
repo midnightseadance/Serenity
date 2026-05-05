@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity | User Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-light: #d8e2f0;
+            --secondary: #ff7a9d;
+            --secondary-light: #ffd1dc;
+            --accent: #ffd166;
+            --accent-light: #fff5d9;
+            --success: #6bcf7f;
+            --light: #f8fbff;
+            --light-gray: #e8eff7;
+            --medium-gray: #8ba3c7;
+            --dark: #3a5a8c;
+            --paper-cream: #fffef5;
+            --paper-blue: #f0f7ff;
+            --paper-pink: #fff0f5;
+            --paper-green: #f0fff5;
+            --shadow-light: 0 4px 12px rgba(74, 111, 165, 0.08);
+            --shadow-medium: 0 8px 24px rgba(74, 111, 165, 0.12);
+            --radius: 16px;
+            --radius-large: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(to right, var(--primary), #6b8bb9);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #eaf4ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), #6b8bb9);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-content h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .welcome-content p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .date-display {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .date-display .day {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .date-display .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            grid-column: 1 / 2;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary), #6b8bb9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-top: 5px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .edit-profile-btn {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .edit-profile-btn:hover {
+            background-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-medium);
+            padding: 24px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-form label {
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+        }
+
+        .modal-form input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--light-gray);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .error-message {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #c62828;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+        }
+
+        /* Tracker Graph Card */
+        .tracker-card {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            grid-column: 2 / 3;
+        }
+
+        @media (max-width: 1024px) {
+            .profile-card,
+            .tracker-card {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .card-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--secondary);
+        }
+
+        .tracker-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .selector-label {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .tracker-dropdown {
+            padding: 10px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            background-color: white;
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            min-width: 180px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tracker-dropdown:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
+        }
+
+        .graph-container {
+            height: 300px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .graph-placeholder {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--medium-gray);
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .graph-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-light);
+        }
+
+        .graph-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .graph-stat {
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .graph-stat .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .graph-stat .label {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+
+        .graph-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .graph-action-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            background-color: white;
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .graph-action-btn:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .graph-action-btn.primary {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .graph-action-btn.primary:hover {
+            background-color: var(--dark);
+        }
+
+        /* AI Insights Card */
+        .insights-card {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+
+        .insights-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .insights-header i {
+            font-size: 2rem;
+            color: var(--accent);
+            background-color: var(--accent-light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .insights-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .insights-subtitle {
+            color: var(--medium-gray);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .insights-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .insights-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .analysis-section {
+            background-color: var(--paper-cream);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .analysis-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-text {
+            line-height: 1.7;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        .analysis-text p {
+            margin-bottom: 15px;
+        }
+
+        .recommendations-section {
+            background-color: var(--paper-blue);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--success);
+        }
+
+        .recommendations-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendations-list {
+            list-style-type: none;
+        }
+
+        .recommendation-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(74, 111, 165, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .recommendation-item:last-child {
+            border-bottom: none;
+        }
+
+        .recommendation-item i {
+            color: var(--success);
+            margin-top: 3px;
+            font-size: 1.1rem;
+        }
+
+        .recommendation-text {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .insights-footer {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: var(--radius);
+            text-align: center;
+            font-style: italic;
+            color: var(--medium-gray);
+            border-top: 2px solid var(--light-gray);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.mood {
+            background: linear-gradient(135deg, var(--secondary), #ff9dbb);
+        }
+
+        .stat-icon.water {
+            background: linear-gradient(135deg, #4a6fa5, #6b8bb9);
+        }
+
+        .stat-icon.sleep {
+            background: linear-gradient(135deg, #6bcf7f, #8dd89d);
+        }
+
+        .stat-icon.journal {
+            background: linear-gradient(135deg, var(--accent), #ffe087);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .stat-trend {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        .stat-trend.positive {
+            color: var(--success);
+        }
+
+        .stat-trend.negative {
+            color: #ff3860;
+        }
+
+        /* Footer */
+        .app-footer {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: var(--radius-large) var(--radius-large) 0 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .welcome-banner {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .tracker-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .graph-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div id="app-header"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="dashboard-container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="welcomeName">Friend</span>! 👋</h2>
+                    <p>Your mental wellness journey continues. Here's your progress summary.</p>
+                </div>
+                <div class="date-display">
+                    <div class="day" id="currentDay">Friday</div>
+                    <div class="date" id="currentDate">March 15, 2024</div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="main-content">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-picture">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name" id="profileName">New User</h2>
+                            <div class="profile-username" id="profileEmail">user@example.com</div>
+                            
+                            <div class="profile-stats">
+                                <div class="profile-stat">
+                                    <div class="stat-value" id="profileJournalEntries">0</div>
+                                    <div class="stat-label">Journal Entries</div>
+                                </div>
+                                <div class="profile-stat">
+                                    <div class="stat-value" id="profileTrackers">0</div>
+                                    <div class="stat-label">Trackers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Age</div>
+                            <div class="detail-value" id="detailAge">Not set</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Member Since</div>
+                            <div class="detail-value" id="detailMemberSince">--</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day Streak</div>
+                            <div class="detail-value" id="detailDayStreak">0 days</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Last Active</div>
+                            <div class="detail-value" id="detailLastActive">No recent activity</div>
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+                <!-- Tracker Graph Card -->
+                <div class="tracker-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-line"></i> Weekly Tracker Summary
+                        </h3>
+                        <div class="tracker-selector">
+                            <span class="selector-label">Show tracker:</span>
+                            <select class="tracker-dropdown" id="trackerDropdown">
+                                <option value="mood">Mood Tracker</option>
+                                <option value="water">Water Intake</option>
+                                <option value="sleep">Sleep Quality</option>
+                                <option value="exercise">Exercise</option>
+                                <option value="meditation">Meditation</option>
+                                <option value="stress">Stress Levels</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                        <canvas id="trackerChart"></canvas>
+                    </div>
+                    <div class="graph-stats">
+                        <div class="graph-stat">
+                            <div class="value" id="graphAverage">0</div>
+                            <div class="label">Average Score</div>
+                        </div>
+                        <div class="graph-stat">
+                            <div class="value" id="graphVsLastWeek">0%</div>
+                            <div class="label">vs Last Week</div>
+                        </div>
+                        <div class="graph-stat">
+                            <div class="value" id="graphBestDay">0</div>
+                            <div class="label">Best Day</div>
+                        </div>
+                    </div>
+                    <div class="graph-actions">
+                        <button class="graph-action-btn">
+                            <i class="fas fa-calendar-alt"></i> View Month
+                        </button>
+                        <button class="graph-action-btn primary">
+                            <i class="fas fa-external-link-alt"></i> Go to Tracker
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon mood">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="weeklyMoodAverage">0/10</div>
+                        <div class="stat-label">Weekly Mood Average</div>
+                        <div class="stat-trend" id="weeklyMoodTrend">No data yet</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon water">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="dailyWaterAverage">0L</div>
+                        <div class="stat-label">Daily Water Average</div>
+                        <div class="stat-trend" id="dailyWaterTrend">No data yet</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon sleep">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="sleepDuration">0h</div>
+                        <div class="stat-label">Sleep Duration</div>
+                        <div class="stat-trend" id="sleepTrend">No data yet</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon journal">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="journalDaysValue">0/7</div>
+                        <div class="stat-label">Journaling Days</div>
+                        <div class="stat-trend" id="journalTrend">No data yet</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Card -->
+            <div class="insights-card">
+                <div class="insights-header">
+                    <i class="fas fa-brain"></i>
+                    <div>
+                        <h2 class="insights-title">Weekly AI Insights</h2>
+                        <p class="insights-subtitle">Personalized analysis based on your journal entries and tracker data</p>
+                    </div>
+                </div>
+                <div class="insights-content">
+                    <div class="analysis-section">
+                        <h3 class="analysis-title">
+                            <i class="fas fa-chart-pie"></i> Your Week in Review
+                        </h3>
+                        <div class="analysis-text" id="insightsAnalysis">
+                            <p>No insights yet. Log moods and write journal entries to see personalized analysis here.</p>
+                        </div>
+                    </div>
+                    <div class="recommendations-section">
+                        <h3 class="recommendations-title">
+                            <i class="fas fa-lightbulb"></i> Personalized Recommendations
+                        </h3>
+                        <ul class="recommendations-list" id="insightsRecommendations">
+                            <li class="recommendation-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="recommendation-text">Add your first mood log or journal entry to unlock recommendations.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="insights-footer">
+                    <p>These insights are generated by analyzing your journal entries, tracker data, and patterns over the last 30 days. Remember, this is supportive guidance, not medical advice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="app-footer"></div>
+
+    <div class="modal" id="profileModal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Edit Profile</div>
+                <button class="modal-close" type="button" id="closeProfileModal">&times;</button>
+            </div>
+            <form class="modal-form" id="profileForm">
+                <div>
+                    <label for="profileAgeInput">Age</label>
+                    <input type="number" id="profileAgeInput" min="0" max="120" placeholder="Enter your age">
+                    <div class="error-message" id="profileAgeError" style="display: none;"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelProfileBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        async function replaceWithHTMLAndRunScripts(hostId, filePath) {
+            const response = await fetch(filePath);
+            if (!response.ok) {
+                throw new Error(`Failed to load ${filePath}`);
+            }
+
+            const html = await response.text();
+            const host = document.getElementById(hostId);
+            if (!host) return;
+
+            host.outerHTML = html;
+
+            const temp = document.createElement('div');
+            temp.innerHTML = html;
+            temp.querySelectorAll('script').forEach((oldScript) => {
+                const newScript = document.createElement('script');
+                if (oldScript.src) {
+                    newScript.src = oldScript.src;
+                } else {
+                    newScript.textContent = oldScript.textContent;
+                }
+                document.body.appendChild(newScript);
+                document.body.removeChild(newScript);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await replaceWithHTMLAndRunScripts('app-header', 'header.html');
+            } catch (error) {
+                console.error('Failed to load header.html', error);
+            }
+
+            try {
+                await replaceWithHTMLAndRunScripts('app-footer', 'footer.html');
+            } catch (error) {
+                console.error('Failed to load footer.html', error);
+            }
+        });
+
+        function getApiBase() {
+            const origin = window.location.origin || '';
+            const isLocal = origin.includes('127.0.0.1') || origin.includes('localhost');
+            const isLiveServer = origin.includes(':5500');
+
+            if (isLocal && isLiveServer) {
+                return 'http://localhost:5000/api';
+            }
+
+            if (origin.startsWith('http')) {
+                return `${origin}/api`;
+            }
+
+            return 'http://localhost:5000/api';
+        }
+
+        const API_BASE = getApiBase();
+        const TOKEN_KEY = 'serenityToken';
+
+        function getToken() {
+            return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+        }
+
+        async function apiRequest(path, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            };
+
+            if (!headers.Authorization && getToken()) {
+                headers.Authorization = `Bearer ${getToken()}`;
+            }
+
+            const response = await fetch(`${API_BASE}${path}`, {
+                ...options,
+                headers
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || 'Request failed');
+            }
+            return data;
+        }
+
+        async function fetchCurrentUser() {
+            if (!getToken()) return null;
+            try {
+                const data = await apiRequest('/users/me');
+                return data.user || null;
+            } catch (error) {
+                sessionStorage.removeItem(TOKEN_KEY);
+                localStorage.removeItem(TOKEN_KEY);
+                return null;
+            }
+        }
+
+        async function updateUserProfileAge(age) {
+            if (!getToken()) return null;
+            try {
+                const data = await apiRequest('/users/me', {
+                    method: 'PUT',
+                    body: JSON.stringify({ age })
+                });
+                return data.user || null;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        async function fetchMoods() {
+            if (!getToken()) return [];
+            try {
+                return await apiRequest('/moods');
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function normalizeJournalDoc(doc) {
+            let data = doc && doc.data ? doc.data : null;
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (e) {
+                    data = null;
+                }
+            }
+
+            if (data && typeof data === 'object') {
+                return data;
+            }
+
+            const createdAt = doc.createdAt || new Date().toISOString();
+            const updatedAt = doc.updatedAt || createdAt;
+            return {
+                id: doc._id,
+                name: doc.title || 'Untitled Journal',
+                createdDate: createdAt,
+                lastModified: updatedAt,
+                pages: [
+                    {
+                        id: `page_${doc._id}`,
+                        number: 1,
+                        content: doc.content || '',
+                        decorations: [],
+                        lastModified: updatedAt
+                    }
+                ]
+            };
+        }
+
+        async function fetchJournals() {
+            if (!getToken()) return [];
+            try {
+                const items = await apiRequest('/journals');
+                return items.map(normalizeJournalDoc);
+            } catch (error) {
+                return [];
+            }
+        }
+
+        async function fetchTrackers() {
+            if (!getToken()) return [];
+            try {
+                return await apiRequest('/trackers');
+            } catch (error) {
+                return [];
+            }
+        }
+
+        async function fetchTrackerEntries() {
+            if (!getToken()) return [];
+            try {
+                return await apiRequest('/trackers/entries');
+            } catch (error) {
+                return [];
+            }
+        }
+
+        async function fetchWeeklyInsights() {
+            if (!getToken()) return null;
+            try {
+                return await apiRequest('/insights/weekly');
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function updateDateDisplay() {
+            const now = new Date();
+            document.getElementById('currentDay').textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+
+        function formatDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getLast7Days() {
+            const days = [];
+            const today = new Date();
+            for (let i = 6; i >= 0; i -= 1) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                days.push(d);
+            }
+            return days;
+        }
+
+        function buildEmptySeries(color, label) {
+            const days = getLast7Days();
+            return {
+                labels: days.map(day => day.toLocaleDateString('en-US', { weekday: 'short' })),
+                data: days.map(() => 0),
+                color,
+                label
+            };
+        }
+
+        const trackerData = {
+            mood: buildEmptySeries('#ff7a9d', 'Mood Score (1-10)'),
+            water: buildEmptySeries('#4a6fa5', 'Water Intake (Liters)'),
+            sleep: buildEmptySeries('#6bcf7f', 'Sleep Quality (1-10)'),
+            exercise: buildEmptySeries('#ffd166', 'Exercise (Minutes)'),
+            meditation: buildEmptySeries('#6b8bb9', 'Meditation (Minutes)'),
+            stress: buildEmptySeries('#c9a8ff', 'Stress Level (1-10)')
+        };
+
+        // Initialize chart
+        let trackerChart;
+        function initializeChart(trackerType = 'mood') {
+            const ctx = document.getElementById('trackerChart').getContext('2d');
+            const data = trackerData[trackerType];
+            
+            if (trackerChart) {
+                trackerChart.destroy();
+            }
+
+            trackerChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: data.label,
+                        data: data.data,
+                        borderColor: data.color,
+                        backgroundColor: data.color + '20',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: data.color,
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                color: '#4a6fa5',
+                                font: {
+                                    family: "'Poppins', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                            titleColor: '#4a6fa5',
+                            bodyColor: '#4a6fa5',
+                            borderColor: '#d8e2f0',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            padding: 12,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: trackerType === 'mood' || trackerType === 'sleep' || trackerType === 'stress' ? 10 : undefined,
+                            grid: {
+                                color: 'rgba(139, 163, 199, 0.1)'
+                            },
+                            ticks: {
+                                stepSize: trackerType === 'meditation' ? 5 : undefined,
+                                color: '#8ba3c7',
+                                font: {
+                                    family: "'Poppins', sans-serif"
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(139, 163, 199, 0.1)'
+                            },
+                            ticks: {
+                                color: '#8ba3c7',
+                                font: {
+                                    family: "'Poppins', sans-serif",
+                                    weight: '600'
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    animations: {
+                        tension: {
+                            duration: 1000,
+                            easing: 'linear'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Handle tracker dropdown change
+        document.getElementById('trackerDropdown').addEventListener('change', function(e) {
+            const selectedTracker = e.target.value;
+            initializeChart(selectedTracker);
+            
+            // Update stats based on selected tracker
+            updateTrackerStats(selectedTracker);
+        });
+
+        let moodSummary = {
+            average: 0,
+            best: 0,
+            vsLastWeek: 0,
+            daysWithEntries: 0
+        };
+
+        function updateTrackerStats(trackerType) {
+            const data = trackerData[trackerType].data;
+            const total = data.reduce((a, b) => a + b, 0);
+            const average = data.length ? (total / data.length) : 0;
+            const bestDay = data.length ? Math.max(...data) : 0;
+
+            document.getElementById('graphAverage').textContent = average.toFixed(1);
+            document.getElementById('graphBestDay').textContent = bestDay.toFixed(1);
+            const vsText = trackerType === 'mood' ? `${moodSummary.vsLastWeek.toFixed(0)}%` : '0%';
+            document.getElementById('graphVsLastWeek').textContent = vsText;
+        }
+
+        function getDateSetFromMoods(moods) {
+            const set = new Set();
+            moods.forEach(item => {
+                const loggedAt = item.loggedAt || item.createdAt;
+                if (loggedAt) {
+                    set.add(formatDateKey(new Date(loggedAt)));
+                }
+            });
+            return set;
+        }
+
+        function getDateSetFromJournals(journals) {
+            const set = new Set();
+            journals.forEach(journal => {
+                (journal.pages || []).forEach(page => {
+                    if (page.lastModified) {
+                        set.add(formatDateKey(new Date(page.lastModified)));
+                    }
+                });
+            });
+            return set;
+        }
+
+        function computeMoodSeries(moods) {
+            const today = new Date();
+            const currentDays = getLast7Days();
+            const previousDays = [];
+            for (let i = 13; i >= 7; i -= 1) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                previousDays.push(d);
+            }
+
+            const map = {};
+            moods.forEach(item => {
+                const loggedAt = item.loggedAt || item.createdAt;
+                if (!loggedAt) return;
+                const key = formatDateKey(new Date(loggedAt));
+                const intensity = Number(item.intensity || 0);
+                if (!map[key]) {
+                    map[key] = { sum: 0, count: 0 };
+                }
+                map[key].sum += intensity;
+                map[key].count += 1;
+            });
+
+            const currentData = currentDays.map(day => {
+                const key = formatDateKey(day);
+                if (map[key]) {
+                    return map[key].sum / map[key].count;
+                }
+                return 0;
+            });
+
+            const previousData = previousDays.map(day => {
+                const key = formatDateKey(day);
+                if (map[key]) {
+                    return map[key].sum / map[key].count;
+                }
+                return 0;
+            });
+
+            const currentEntries = currentData.filter(value => value > 0);
+            const previousEntries = previousData.filter(value => value > 0);
+            const currentAvg = currentEntries.length
+                ? currentEntries.reduce((a, b) => a + b, 0) / currentEntries.length
+                : 0;
+            const previousAvg = previousEntries.length
+                ? previousEntries.reduce((a, b) => a + b, 0) / previousEntries.length
+                : 0;
+
+            const vsLastWeek = previousAvg > 0 ? ((currentAvg - previousAvg) / previousAvg) * 100 : 0;
+
+            return {
+                labels: currentDays.map(day => day.toLocaleDateString('en-US', { weekday: 'short' })),
+                data: currentData,
+                average: currentAvg,
+                best: currentData.length ? Math.max(...currentData) : 0,
+                vsLastWeek,
+                daysWithEntries: currentEntries.length
+            };
+        }
+
+        function computeTrackerSeries(entries, trackers, matchFn, label, color) {
+            const days = getLast7Days();
+            const trackerIds = trackers.filter(matchFn).map(tracker => tracker._id);
+            const dayTotals = days.map(day => {
+                const key = formatDateKey(day);
+                let total = 0;
+                entries.forEach(entry => {
+                    if (trackerIds.includes(entry.tracker) && entry.dateKey === key) {
+                        const value = Number(entry.value) || 0;
+                        total += Math.max(0, value);
+                    }
+                });
+                return total;
+            });
+
+            return {
+                labels: days.map(day => day.toLocaleDateString('en-US', { weekday: 'short' })),
+                data: dayTotals,
+                color,
+                label
+            };
+        }
+
+        function computeTrackerAverage(entries, trackers, matchFn) {
+            const trackerIds = trackers.filter(matchFn).map(tracker => String(tracker._id));
+            if (trackerIds.length === 0) return 0;
+
+            const days = getLast7Days().map(day => formatDateKey(day));
+            let total = 0;
+            let count = 0;
+
+            entries.forEach(entry => {
+                const trackerId = String(entry.tracker);
+                if (!trackerIds.includes(trackerId)) return;
+                if (!days.includes(entry.dateKey)) return;
+
+                const value = Math.max(0, Number(entry.value) || 0);
+                total += value;
+                count += 1;
+            });
+
+            return count > 0 ? total / count : 0;
+        }
+
+        function updateInsights(moodCount, journalEntryCount) {
+            const analysis = document.getElementById('insightsAnalysis');
+            const recommendations = document.getElementById('insightsRecommendations');
+
+            if (moodCount === 0 && journalEntryCount === 0) {
+                analysis.innerHTML = '<p>No insights yet. Log moods and write journal entries to see personalized analysis here.</p>';
+                recommendations.innerHTML = `
+                    <li class="recommendation-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="recommendation-text">Add your first mood log or journal entry to unlock recommendations.</div>
+                    </li>`;
+                return;
+            }
+
+            analysis.innerHTML = `
+                <p>You logged ${moodCount} mood entries and wrote ${journalEntryCount} journal pages so far.</p>
+                <p>Keep using the tracker and journal to build a clearer picture of your well-being trends.</p>
+            `;
+
+            recommendations.innerHTML = `
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="recommendation-text">Continue logging moods daily for more accurate trends.</div>
+                </li>
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="recommendation-text">Try adding a short journal reflection after each mood entry.</div>
+                </li>
+            `;
+        }
+
+        function renderWeeklyJournalInsights(weeklyInsights) {
+            const analysis = document.getElementById('insightsAnalysis');
+            const recommendations = document.getElementById('insightsRecommendations');
+            if (!analysis || !recommendations) return;
+
+            if (!weeklyInsights || !weeklyInsights.hasData) {
+                analysis.innerHTML = '<p>No weekly journal summary is available yet. Write journal entries during the week to generate one.</p>';
+                recommendations.innerHTML = `
+                    <li class="recommendation-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="recommendation-text">Write at least one short journal entry per day this week.</div>
+                    </li>
+                    <li class="recommendation-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="recommendation-text">Capture notable events and emotional changes to improve summary quality.</div>
+                    </li>`;
+                return;
+            }
+
+            analysis.innerHTML = `
+                <p>${weeklyInsights.summary}</p>
+            `;
+
+            const trendItems = (weeklyInsights.trends || []).map((trend) => `
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="recommendation-text">Monitor the "${trend}" pattern next week and note what helps most.</div>
+                </li>
+            `).join('');
+
+            recommendations.innerHTML = trendItems || `
+                <li class="recommendation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="recommendation-text">Continue journaling consistently to unlock stronger weekly insights.</div>
+                </li>`;
+        }
+        function updateProfile(user, moodSet, journalSet, journalEntries, lastActiveDate, streak, trackerCount) {
+            const name = user?.name || (user?.email ? user.email.split('@')[0] : 'Friend');
+            document.getElementById('welcomeName').textContent = name;
+            document.getElementById('profileName').textContent = user?.name || 'New User';
+            document.getElementById('profileEmail').textContent = user?.email || 'user@example.com';
+
+            document.getElementById('profileJournalEntries').textContent = journalEntries;
+            document.getElementById('profileTrackers').textContent = trackerCount;
+            document.getElementById('detailDayStreak').textContent = `${streak} day${streak === 1 ? '' : 's'}`;
+
+            if (user?.createdAt) {
+                const created = new Date(user.createdAt);
+                document.getElementById('detailMemberSince').textContent = created.toLocaleDateString('en-US', {
+                    month: 'long',
+                    year: 'numeric'
+                });
+            } else {
+                document.getElementById('detailMemberSince').textContent = '--';
+            }
+
+            if (user?.age !== undefined && user?.age !== null && user?.age !== '') {
+                document.getElementById('detailAge').textContent = user.age;
+            } else {
+                document.getElementById('detailAge').textContent = 'Not set';
+            }
+
+            if (lastActiveDate) {
+                const daysAgo = Math.floor((new Date() - lastActiveDate) / (1000 * 60 * 60 * 24));
+                document.getElementById('detailLastActive').textContent =
+                    daysAgo === 0 ? 'Today' : `${daysAgo} day${daysAgo === 1 ? '' : 's'} ago`;
+            } else {
+                document.getElementById('detailLastActive').textContent = 'No recent activity';
+            }
+
+            const ageInput = document.getElementById('profileAgeInput');
+            if (ageInput) {
+                ageInput.value = user?.age ?? '';
+            }
+        }
+
+        function openProfileModal() {
+            const modal = document.getElementById('profileModal');
+            if (!modal) return;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            if (!modal) return;
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        // Edit profile button handler
+        document.querySelector('.edit-profile-btn').addEventListener('click', function() {
+            openProfileModal();
+        });
+
+        const profileForm = document.getElementById('profileForm');
+        const profileModal = document.getElementById('profileModal');
+
+        document.getElementById('closeProfileModal').addEventListener('click', closeProfileModal);
+        document.getElementById('cancelProfileBtn').addEventListener('click', closeProfileModal);
+
+        if (profileModal) {
+            profileModal.addEventListener('click', function(event) {
+                if (event.target === profileModal) {
+                    closeProfileModal();
+                }
+            });
+        }
+
+        if (profileForm) {
+            profileForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                const ageInput = document.getElementById('profileAgeInput');
+                const ageError = document.getElementById('profileAgeError');
+                const ageValue = ageInput.value.trim();
+                const ageNumber = ageValue === '' ? null : Number(ageValue);
+
+                if (ageError) {
+                    ageError.style.display = 'none';
+                    ageError.textContent = '';
+                }
+
+                if (ageValue !== '' && (!Number.isFinite(ageNumber) || ageNumber < 0 || ageNumber > 120)) {
+                    if (ageError) {
+                        ageError.textContent = 'Please enter a valid age between 0 and 120.';
+                        ageError.style.display = 'block';
+                    }
+                    return;
+                }
+
+                const updated = await updateUserProfileAge(ageNumber);
+                if (updated) {
+                    document.getElementById('detailAge').textContent =
+                        updated.age !== null && updated.age !== undefined ? updated.age : 'Not set';
+                    closeProfileModal();
+                } else {
+                    if (ageError) {
+                        ageError.textContent = 'Unable to update profile. Please try again.';
+                        ageError.style.display = 'block';
+                    }
+                }
+            });
+        }
+
+        // Graph action buttons
+        document.querySelectorAll('.graph-action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.classList.contains('primary')) {
+                    window.location.href = 'Tracker.html';
+                } else {
+                    alert('Monthly view would expand the chart to show 30 days of data.');
+                }
+            });
+        });
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', async function() {
+            updateDateDisplay();
+
+            const user = await fetchCurrentUser();
+            if (!user) {
+                window.location.href = 'Auth.html';
+                return;
+            }
+
+            const [moods, journals, trackers, trackerEntries, weeklyInsights] = await Promise.all([
+                fetchMoods(),
+                fetchJournals(),
+                fetchTrackers(),
+                fetchTrackerEntries(),
+                fetchWeeklyInsights()
+            ]);
+
+            const moodSeries = computeMoodSeries(moods);
+            trackerData.mood.labels = moodSeries.labels;
+            trackerData.mood.data = moodSeries.data;
+            moodSummary = {
+                average: moodSeries.average,
+                best: moodSeries.best,
+                vsLastWeek: moodSeries.vsLastWeek,
+                daysWithEntries: moodSeries.daysWithEntries
+            };
+
+            const journalEntries = journals.reduce((sum, journal) => {
+                return sum + ((journal.pages && journal.pages.length) ? journal.pages.length : 0);
+            }, 0);
+
+            const moodSet = getDateSetFromMoods(moods);
+            const journalSet = getDateSetFromJournals(journals);
+            const combinedSet = new Set([...moodSet, ...journalSet]);
+            const streak = Math.max(1, Number(user?.streak || 0));
+
+            let lastActiveDate = null;
+            [...moodSet, ...journalSet].forEach(key => {
+                const [year, month, day] = key.split('-').map(Number);
+                const date = new Date(year, month - 1, day);
+                if (!lastActiveDate || date > lastActiveDate) {
+                    lastActiveDate = date;
+                }
+            });
+
+            updateProfile(
+                user,
+                moodSet,
+                journalSet,
+                journalEntries,
+                lastActiveDate,
+                streak,
+                trackers.length
+            );
+
+            const last7 = getLast7Days().map(day => formatDateKey(day));
+            const journalDays = last7.filter(key => journalSet.has(key)).length;
+
+            document.getElementById('weeklyMoodAverage').textContent = `${moodSummary.average.toFixed(1)}/10`;
+            document.getElementById('weeklyMoodTrend').textContent =
+                moodSummary.daysWithEntries > 0
+                    ? `${moodSummary.vsLastWeek.toFixed(0)}% vs last week`
+                    : 'No data yet';
+
+            document.getElementById('journalDaysValue').textContent = `${journalDays}/7`;
+            document.getElementById('journalTrend').textContent =
+                journalEntries > 0 ? `${streak} day streak` : 'No data yet';
+
+            updateInsights(moods.length, journalEntries);
+            renderWeeklyJournalInsights(weeklyInsights);
+
+            if (trackers.length && trackerEntries.length) {
+                const isWaterTracker = (tracker) =>
+                    tracker.name.toLowerCase().includes('water') ||
+                    String(tracker.icon || '').toLowerCase().includes('glass-water');
+                const isSleepTracker = (tracker) =>
+                    tracker.name.toLowerCase().includes('sleep') ||
+                    String(tracker.icon || '').toLowerCase().includes('fa-bed');
+
+                trackerData.water = computeTrackerSeries(
+                    trackerEntries,
+                    trackers,
+                    isWaterTracker,
+                    'Water Intake (Liters)',
+                    '#4a6fa5'
+                );
+
+                trackerData.sleep = computeTrackerSeries(
+                    trackerEntries,
+                    trackers,
+                    isSleepTracker,
+                    'Sleep Quality (1-10)',
+                    '#6bcf7f'
+                );
+
+                trackerData.exercise = computeTrackerSeries(
+                    trackerEntries,
+                    trackers,
+                    tracker => tracker.name.toLowerCase().includes('exercise'),
+                    'Exercise (Minutes)',
+                    '#ffd166'
+                );
+
+                trackerData.meditation = computeTrackerSeries(
+                    trackerEntries,
+                    trackers,
+                    tracker => tracker.name.toLowerCase().includes('meditation'),
+                    'Meditation (Minutes)',
+                    '#6b8bb9'
+                );
+
+                trackerData.stress = computeTrackerSeries(
+                    trackerEntries,
+                    trackers,
+                    tracker => tracker.name.toLowerCase().includes('stress'),
+                    'Stress Level (1-10)',
+                    '#c9a8ff'
+                );
+
+                const waterAvg = computeTrackerAverage(
+                    trackerEntries,
+                    trackers,
+                    isWaterTracker
+                );
+                const sleepAvg = computeTrackerAverage(
+                    trackerEntries,
+                    trackers,
+                    isSleepTracker
+                );
+
+                document.getElementById('dailyWaterAverage').textContent = `${waterAvg.toFixed(1)}L`;
+                document.getElementById('sleepDuration').textContent = `${sleepAvg.toFixed(1)}h`;
+
+                document.getElementById('dailyWaterTrend').textContent =
+                    waterAvg > 0 ? 'Based on recent tracker entries' : 'No data yet';
+                document.getElementById('sleepTrend').textContent =
+                    sleepAvg > 0 ? 'Based on recent tracker entries' : 'No data yet';
+            }
+
+            initializeChart();
+            updateTrackerStats('mood');
+
+            // Add some interactivity to stat cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const iconClass = this.querySelector('.stat-icon').classList[1];
+                    const trackerMap = {
+                        'mood': 'mood',
+                        'water': 'water',
+                        'sleep': 'sleep',
+                        'journal': 'mood' // Default to mood for journal stat
+                    };
+                    
+                    if (trackerMap[iconClass]) {
+                        document.getElementById('trackerDropdown').value = trackerMap[iconClass];
+                        initializeChart(trackerMap[iconClass]);
+                        updateTrackerStats(trackerMap[iconClass]);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

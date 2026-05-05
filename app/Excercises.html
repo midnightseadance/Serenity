@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness Exercises | Mental Wellness Toolkit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-light: #d8e2f0;
+            --secondary: #ff7a9d;
+            --secondary-light: #ffd1dc;
+            --accent: #ffd166;
+            --accent-light: #fff5d9;
+            --success: #6bcf7f;
+            --light: #f8fbff;
+            --light-gray: #e8eff7;
+            --medium-gray: #8ba3c7;
+            --dark: #3a5a8c;
+            --paper-cream: #fffef5;
+            --paper-blue: #f0f7ff;
+            --paper-pink: #fff0f5;
+            --paper-green: #f0fff5;
+            --shadow-light: 0 4px 12px rgba(74, 111, 165, 0.08);
+            --shadow-medium: 0 8px 24px rgba(74, 111, 165, 0.12);
+            --radius: 16px;
+            --radius-large: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        main {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-light), var(--light));
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-light);
+        }
+
+        h1 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: var(--medium-gray);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 12px 24px;
+            background-color: white;
+            border: 2px solid var(--primary-light);
+            border-radius: 50px;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .exercise-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .exercise-image {
+            height: 180px;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-image i {
+            z-index: 2;
+        }
+
+        .exercise-image::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3));
+        }
+
+        .exercise-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exercise-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .exercise-description {
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .exercise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: var(--light-gray);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .start-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .start-btn:hover {
+            background-color: var(--dark);
+        }
+
+        /* Exercise Player Styles - Split Layout */
+        .exercise-player {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--paper-blue);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .back-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--dark);
+        }
+
+        .player-title {
+            font-size: 2.2rem;
+            color: var(--dark);
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .exercise-player-content {
+            display: flex;
+            flex-grow: 1;
+            padding: 30px;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Left Panel - Timer & Controls - WIDER (45% of the page) */
+        .left-panel {
+            flex: 0 0 45%; /* Changed from flex: 1 to fixed 45% width */
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .timer-container {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+
+        .timer-label {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timer {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-type {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .duration-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .duration-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid var(--primary-light);
+            border-radius: var(--radius);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .duration-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .duration-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .controls-container {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+
+        .controls-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-btn {
+            background-color: var(--primary);
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background-color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .control-btn.stop {
+            background-color: var(--secondary);
+        }
+
+        .control-btn.stop:hover {
+            background-color: #ff5a8c;
+        }
+
+        .settings-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--medium-gray);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Right Panel - Instructions - THINNER but still more than 50% (55% of the page) */
+        .right-panel {
+            flex: 0 0 55%; /* Changed from flex: 2 to fixed 55% width */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .guide-container {
+            background-color: white;
+            border-radius: var(--radius-large);
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .guide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .guide-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .guide-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--dark);
+            flex-grow: 1;
+        }
+
+        .guide-steps {
+            background-color: var(--paper-cream);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--success);
+            margin-bottom: 25px;
+        }
+
+        .guide-steps h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .guide-steps ol {
+            padding-left: 20px;
+        }
+
+        .guide-steps li {
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .journal-note {
+            background-color: var(--paper-green);
+            padding: 20px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--success);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .journal-note i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        /* Completion message */
+        .completion-message {
+            text-align: center;
+            padding: 40px;
+            display: none;
+            background-color: white;
+            border-radius: var(--radius-large);
+            box-shadow: var(--shadow-light);
+            margin-top: 30px;
+        }
+
+        .completion-message h2 {
+            color: var(--success);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .completion-message p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .completion-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .restart-btn {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        .back-to-list-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 1024px) {
+            .exercise-player-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .left-panel {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            
+            .right-panel {
+                flex: 1 1 100%;
+            }
+            
+            .timer {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .exercises-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .exercise-header {
+                padding: 15px;
+            }
+            
+            .player-title {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                gap: 10px;
+            }
+            
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .timer {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Load header from external file -->
+    <div id="header-container"></div>
+
+<main>
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Mindfulness & CBT Exercises</h1>
+            <p class="subtitle">Explore a collection of guided mindfulness, cognitive behavioral therapy, and mental wellness exercises designed to support you through various challenges and situations. Click on any exercise to begin.</p>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All Exercises</button>
+            <button class="category-btn" data-category="mindfulness">Mindfulness</button>
+            <button class="category-btn" data-category="cbt">CBT</button>
+            <button class="category-btn" data-category="anxiety">Anxiety Relief</button>
+            <button class="category-btn" data-category="stress">Stress Management</button>
+            <button class="category-btn" data-category="sleep">Sleep & Relaxation</button>
+            <button class="category-btn" data-category="focus">Focus & Clarity</button>
+        </div>
+
+        <div class="exercises-grid" id="exercisesContainer">
+            <!-- Exercises will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Load footer from external file -->
+    <div id="footer-container"></div>
+
+    <!-- Exercise Player -->
+    <div class="exercise-player" id="exercisePlayer">
+        <div class="exercise-header">
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 class="player-title" id="playerTitle">Breathing Exercise</h2>
+            <div style="width: 50px;"></div> <!-- Spacer for alignment -->
+        </div>
+
+        <div class="exercise-player-content">
+            <!-- Left Panel: Timer & Controls -->
+            <div class="left-panel">
+                <!-- Timer/Stopwatch Container -->
+                <div class="timer-container">
+                    <div class="timer-label" id="timerLabel">Time Remaining</div>
+                    <div class="timer" id="timer">05:00</div>
+                    <div class="timer-type" id="timerType">Countdown Timer</div>
+                    
+                    <!-- Duration selector for timed exercises -->
+                    <div class="duration-selector" id="durationSelector">
+                        <!-- Duration buttons will be dynamically generated based on exercise -->
+                    </div>
+                </div>
+
+                <!-- Controls Container -->
+                <div class="controls-container">
+                    <div class="controls-title">Exercise Controls</div>
+                    <div class="controls">
+                        <button class="control-btn" id="playPauseBtn">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="control-btn stop" id="stopBtn">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Settings toggle -->
+                    <div class="settings-toggle">
+                        <span class="toggle-label">Guided Instructions</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="guideToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Instructions -->
+            <div class="right-panel">
+                <div class="guide-container">
+                    <div class="guide-header">
+                        <div class="guide-title">Exercise Instructions</div>
+                    </div>
+                    
+                    <div class="guide-text" id="guideText">
+                        <!-- Guide text will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Completion message -->
+                <div class="completion-message" id="completionMessage">
+                    <h2>Exercise Completed!</h2>
+                    <p>Great job completing this exercise. How do you feel now compared to before starting?</p>
+                    <div class="completion-actions">
+                        <button class="action-btn restart-btn" id="restartBtn">Restart Exercise</button>
+                        <button class="action-btn back-to-list-btn" id="backToListBtn">Back to Exercises</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+    <script>
+        // Function to load external HTML files
+        async function loadExternalFiles() {
+            async function loadHTMLWithScripts(containerId, filePath) {
+                const response = await fetch(filePath);
+                if (!response.ok) {
+                    throw new Error(`${filePath} not found`);
+                }
+
+                const html = await response.text();
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                container.innerHTML = html;
+
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                temp.querySelectorAll('script').forEach((oldScript) => {
+                    const newScript = document.createElement('script');
+                    if (oldScript.src) {
+                        newScript.src = oldScript.src;
+                    } else {
+                        newScript.textContent = oldScript.textContent;
+                    }
+                    document.body.appendChild(newScript);
+                    document.body.removeChild(newScript);
+                });
+            }
+
+            try {
+                await loadHTMLWithScripts('header-container', 'header.html');
+                const exercisesLink = document.querySelector('a[href*="Excercises"], a[href*="exercises"]');
+                if (exercisesLink) {
+                    exercisesLink.classList.add('active');
+                }
+            } catch (error) {
+                console.error('Error loading header:', error);
+                document.getElementById('header-container').innerHTML = `
+                    <header style="background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; padding: 20px; text-align: center;">
+                        <h1>Mental Wellness Toolkit</h1>
+                        <p>Exercises Page</p>
+                    </header>
+                `;
+            }
+
+            try {
+                await loadHTMLWithScripts('footer-container', 'footer.html');
+            } catch (error) {
+                console.error('Error loading footer:', error);
+                document.getElementById('footer-container').innerHTML = `
+                    <footer style="background: var(--dark); color: white; padding: 20px; text-align: center; margin-top: 40px;">
+                        <p>&copy; 2023 Mental Wellness Toolkit. All rights reserved.</p>
+                    </footer>
+                `;
+            }
+        }
+
+        // Exercise data
+        const exercises = [
+            {
+                id: 1,
+                title: "5-4-3-2-1 Grounding",
+                description: "A sensory awareness exercise to help you stay present during moments of anxiety or stress.",
+                icon: "fas fa-mountain",
+                category: ["mindfulness", "anxiety"],
+                durations: [1, 3, 5],
+                defaultDuration: 3,
+                timed: true,
+                guideSteps: [
+                    "Look around and name 5 things you can see.",
+                    "Notice 4 things you can touch or feel.",
+                    "Listen for 3 things you can hear.",
+                    "Identify 2 things you can smell.",
+                    "Name 1 thing you can taste."
+                ],
+                color: "#4a6fa5"
+            },
+            {
+                id: 2,
+                title: "Body Scan Meditation",
+                description: "A mindfulness practice to bring awareness to different parts of your body, releasing tension.",
+                icon: "fas fa-spa",
+                category: ["mindfulness", "relaxation", "sleep"],
+                durations: [5, 10, 15, 20],
+                defaultDuration: 10,
+                timed: true,
+                guideSteps: [
+                    "Find a comfortable position, either sitting or lying down.",
+                    "Close your eyes and bring your attention to your breath.",
+                    "Slowly move your attention from the top of your head down to your toes.",
+                    "Notice any sensations, tension, or discomfort in each body part.",
+                    "As you exhale, imagine releasing tension from that area.",
+                    "Continue scanning down your entire body with gentle awareness."
+                ],
+                color: "#6bcf7f"
+            },
+            {
+                id: 3,
+                title: "Thought Reframing (CBT)",
+                description: "Identify and challenge negative thought patterns to develop a more balanced perspective.",
+                icon: "fas fa-brain",
+                category: ["cbt", "anxiety", "stress"],
+                durations: [3, 5, 7],
+                defaultDuration: 5,
+                timed: false,
+                guideSteps: [
+                    "Identify a negative thought that's bothering you.",
+                    "Write it down in your journal or say it out loud.",
+                    "Ask yourself: What evidence supports this thought?",
+                    "What evidence contradicts this thought?",
+                    "What's a more balanced way to view this situation?",
+                    "Formulate a new, more balanced thought and write it in your journal."
+                ],
+                color: "#ff7a9d",
+                requiresJournal: true
+            },
+            {
+                id: 4,
+                title: "Box Breathing",
+                description: "A breathing technique used by Navy SEALs to calm the nervous system and improve focus.",
+                icon: "fas fa-square",
+                category: ["stress", "focus", "mindfulness"],
+                durations: [2, 3, 5, 7],
+                defaultDuration: 5,
+                timed: true,
+                guideSteps: [
+                    "Inhale slowly through your nose for a count of 4.",
+                    "Hold your breath for a count of 4.",
+                    "Exhale slowly through your mouth for a count of 4.",
+                    "Hold your breath again for a count of 4.",
+                    "Repeat this cycle for several minutes."
+                ],
+                color: "#ffd166"
+            },
+            {
+                id: 5,
+                title: "Progressive Muscle Relaxation",
+                description: "Systematically tense and relax muscle groups to release physical tension and stress.",
+                icon: "fas fa-hand-peace",
+                category: ["stress", "sleep", "relaxation"],
+                durations: [5, 8, 12, 15],
+                defaultDuration: 8,
+                timed: true,
+                guideSteps: [
+                    "Start with your feet, tense the muscles for 5 seconds.",
+                    "Release and notice the sensation of relaxation for 10 seconds.",
+                    "Move up to your calves, repeat the tense-and-release process.",
+                    "Continue upward through your body: thighs, abdomen, hands, arms, shoulders, neck, and face.",
+                    "Finish by taking three deep breaths, noticing the relaxed state of your entire body."
+                ],
+                color: "#4a6fa5"
+            },
+            {
+                id: 6,
+                title: "Mindful Walking",
+                description: "Turn a simple walk into a mindfulness practice by focusing on your movements and surroundings.",
+                icon: "fas fa-walking",
+                category: ["mindfulness", "stress"],
+                durations: [5, 7, 10, 15],
+                defaultDuration: 7,
+                timed: true,
+                guideSteps: [
+                    "Begin walking at a natural pace.",
+                    "Focus on the sensation of your feet touching the ground.",
+                    "Notice the rhythm of your steps and breathing.",
+                    "Observe your surroundings without judgment.",
+                    "If your mind wanders, gently bring it back to the physical sensations of walking."
+                ],
+                color: "#6bcf7f"
+            },
+            {
+                id: 7,
+                title: "Cognitive Defusion",
+                description: "Learn to observe your thoughts without getting caught up in them.",
+                icon: "fas fa-cloud",
+                category: ["cbt", "anxiety"],
+                durations: [2, 3, 4, 5],
+                defaultDuration: 4,
+                timed: false,
+                guideSteps: [
+                    "Notice a thought that's bothering you.",
+                    "Write it in your journal, starting with 'I'm having the thought that...'",
+                    "Visualize the thought as leaves floating down a stream.",
+                    "Watch the thought drift away without engaging with it.",
+                    "Return your focus to your breath or surroundings.",
+                    "Write about the experience in your journal."
+                ],
+                color: "#ff7a9d",
+                requiresJournal: true
+            },
+            {
+                id: 8,
+                title: "Loving-Kindness Meditation",
+                description: "Cultivate feelings of compassion towards yourself and others.",
+                icon: "fas fa-heart",
+                category: ["mindfulness", "stress"],
+                durations: [5, 6, 8, 10],
+                defaultDuration: 6,
+                timed: true,
+                guideSteps: [
+                    "Close your eyes and take a few deep breaths.",
+                    "Repeat silently: 'May I be happy, may I be healthy, may I be safe, may I live with ease.'",
+                    "Think of someone you care about and repeat: 'May you be happy...'",
+                    "Think of a neutral person and repeat the phrases.",
+                    "Finally, think of someone difficult and extend the same wishes to them."
+                ],
+                color: "#ffd166"
+            },
+            {
+                id: 9,
+                title: "Pomodoro Focus Session",
+                description: "A time management technique to improve focus and productivity with structured breaks.",
+                icon: "fas fa-hourglass-half",
+                category: ["focus"],
+                durations: [15, 25, 30],
+                defaultDuration: 25,
+                timed: true,
+                guideSteps: [
+                    "Set a timer for 25 minutes.",
+                    "Focus completely on your task during this time.",
+                    "When the timer goes off, take a 5-minute break.",
+                    "During the break, stand up, stretch, or do a quick mindfulness exercise.",
+                    "Repeat the cycle 4 times, then take a longer 15-30 minute break."
+                ],
+                color: "#8ba3c7"
+            }
+        ];
+
+        // DOM elements
+        const exercisesContainer = document.getElementById('exercisesContainer');
+        const exercisePlayer = document.getElementById('exercisePlayer');
+        const backBtn = document.getElementById('backBtn');
+        const playerTitle = document.getElementById('playerTitle');
+        const guideText = document.getElementById('guideText');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const timer = document.getElementById('timer');
+        const timerLabel = document.getElementById('timerLabel');
+        const timerType = document.getElementById('timerType');
+        const durationSelector = document.getElementById('durationSelector');
+        const guideToggle = document.getElementById('guideToggle');
+        const completionMessage = document.getElementById('completionMessage');
+        const restartBtn = document.getElementById('restartBtn');
+        const backToListBtn = document.getElementById('backToListBtn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+
+        // App state
+        let currentExercise = null;
+        let isPlaying = true;
+        let selectedDuration = 5;
+        let guideEnabled = true;
+        let exerciseHistory = JSON.parse(localStorage.getItem('exerciseHistory')) || [];
+        
+        // Timer/stopwatch variables
+        let timerInterval = null;
+        let timeElapsed = 0;
+        let timeRemaining = 0;
+        let isStopwatch = false;
+
+        // Initialize the exercises grid
+        function renderExercises(category = 'all') {
+            exercisesContainer.innerHTML = '';
+            
+            const filteredExercises = category === 'all' 
+                ? exercises 
+                : exercises.filter(exercise => exercise.category.includes(category));
+            
+            filteredExercises.forEach(exercise => {
+                const exerciseCard = document.createElement('div');
+                exerciseCard.className = 'exercise-card';
+                exerciseCard.dataset.id = exercise.id;
+                
+                let iconColor = exercise.color;
+                
+                exerciseCard.innerHTML = `
+                    <div class="exercise-image" style="background-color: ${exercise.color}20">
+                        <i class="${exercise.icon}" style="color: ${iconColor}"></i>
+                    </div>
+                    <div class="exercise-content">
+                        <h3 class="exercise-title">${exercise.title}</h3>
+                        <p class="exercise-description">${exercise.description}</p>
+                        <div class="exercise-tags">
+                            ${exercise.category.map(cat => `<span class="tag">${cat}</span>`).join('')}
+                            <span class="tag">${exercise.defaultDuration} min</span>
+                            ${exercise.timed ? '<span class="tag">Timed</span>' : '<span class="tag">Stopwatch</span>'}
+                            ${exercise.requiresJournal ? '<span class="tag">Journal</span>' : ''}
+                        </div>
+                        <button class="start-btn">
+                            <i class="fas fa-play-circle"></i> Start Exercise
+                        </button>
+                    </div>
+                `;
+                
+                exercisesContainer.appendChild(exerciseCard);
+                
+                exerciseCard.querySelector('.start-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    startExercise(exercise.id);
+                });
+                
+                exerciseCard.addEventListener('click', () => {
+                    startExercise(exercise.id);
+                });
+            });
+        }
+
+        // Start an exercise
+        function startExercise(id) {
+            currentExercise = exercises.find(ex => ex.id === id);
+            isPlaying = true;
+            selectedDuration = currentExercise.defaultDuration;
+            guideEnabled = guideToggle.checked;
+            
+            // Update UI
+            playerTitle.textContent = currentExercise.title;
+            updateGuideText();
+            
+            // Set play/pause button to pause icon
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            // Setup timer or stopwatch
+            if (currentExercise.timed) {
+                // Countdown timer
+                isStopwatch = false;
+                timerLabel.textContent = "Time Remaining";
+                timerType.textContent = "Countdown Timer";
+                timeRemaining = selectedDuration * 60;
+                updateTimerDisplay();
+                createDurationButtons();
+                durationSelector.style.display = 'flex';
+            } else {
+                // Stopwatch
+                isStopwatch = true;
+                timerLabel.textContent = "Time Elapsed";
+                timerType.textContent = "Stopwatch";
+                timeElapsed = 0;
+                updateStopwatchDisplay();
+                durationSelector.style.display = 'none';
+            }
+            
+            // Hide completion message
+            completionMessage.style.display = 'none';
+            guideText.style.display = 'block';
+            
+            // Show exercise player
+            exercisePlayer.style.display = 'flex';
+            
+            // Start the timer/stopwatch automatically
+            startTimeTracking();
+            
+            // Log exercise start
+            logExercise('started');
+        }
+
+        // Create duration buttons based on exercise
+        function createDurationButtons() {
+            if (!currentExercise || !currentExercise.durations) return;
+            
+            durationSelector.innerHTML = '';
+            
+            currentExercise.durations.forEach(duration => {
+                const button = document.createElement('button');
+                button.className = `duration-btn ${duration === selectedDuration ? 'active' : ''}`;
+                button.dataset.duration = duration;
+                button.textContent = `${duration} min`;
+                durationSelector.appendChild(button);
+            });
+        }
+
+        // Update the guide text
+        function updateGuideText() {
+            if (!currentExercise) return;
+            
+            let guideHTML = '';
+            
+            if (guideEnabled && currentExercise.guideSteps) {
+                // Show all steps as a list
+                guideHTML = `
+                    <div class="guide-steps">
+                        <h3>Exercise Steps:</h3>
+                        <ol>
+                            ${currentExercise.guideSteps.map(step => `<li>${step}</li>`).join('')}
+                        </ol>
+                    </div>
+                    ${currentExercise.timed ? 
+                        '<p>Follow the steps above. The timer will alert you when the exercise is complete.</p>' : 
+                        '<p>Follow the steps above. Use the stopwatch to track your time, and stop when you feel complete.</p>'
+                    }
+                `;
+                
+                // Add journal note if exercise requires journaling
+                if (currentExercise.requiresJournal) {
+                    guideHTML += `
+                        <div class="journal-note">
+                            <i class="fas fa-book"></i>
+                            <strong>Journal Note:</strong> This exercise involves writing. Please use your journal page to write down your thoughts and reflections.
+                        </div>
+                    `;
+                }
+            } else {
+                // Show minimal guidance
+                guideHTML = `
+                    <p>You're doing the <strong>${currentExercise.title}</strong> exercise.</p>
+                    <p>Focus on your breath and stay present. ${currentExercise.timed ? 'The timer will alert you when the exercise is complete.' : 'Use the stopwatch to track your time.'}</p>
+                `;
+            }
+            
+            guideText.innerHTML = guideHTML;
+        }
+
+        // Update countdown timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Update stopwatch display
+        function updateStopwatchDisplay() {
+            const hours = Math.floor(timeElapsed / 3600);
+            const minutes = Math.floor((timeElapsed % 3600) / 60);
+            const seconds = timeElapsed % 60;
+            
+            if (hours > 0) {
+                timer.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // Start time tracking (timer or stopwatch)
+        function startTimeTracking() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (isStopwatch) {
+                    // Stopwatch mode
+                    timeElapsed++;
+                    updateStopwatchDisplay();
+                } else {
+                    // Countdown timer mode
+                    if (timeRemaining <= 0) {
+                        completeExercise();
+                        return;
+                    }
+                    
+                    timeRemaining--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        // Complete the exercise
+        function completeExercise() {
+            clearInterval(timerInterval);
+            isPlaying = false;
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            
+            // Show completion message
+            completionMessage.style.display = 'block';
+            guideText.style.display = 'none';
+            
+            // Log exercise completion
+            logExercise('completed');
+        }
+
+        // Log exercise activity
+        function logExercise(status) {
+            const logEntry = {
+                exerciseId: currentExercise.id,
+                exerciseTitle: currentExercise.title,
+                date: new Date().toISOString(),
+                status: status,
+                duration: isStopwatch ? Math.floor(timeElapsed / 60) : selectedDuration,
+                isStopwatch: isStopwatch,
+                timeElapsed: timeElapsed
+            };
+            
+            exerciseHistory.push(logEntry);
+            
+            if (exerciseHistory.length > 50) {
+                exerciseHistory = exerciseHistory.slice(-50);
+            }
+            
+            localStorage.setItem('exerciseHistory', JSON.stringify(exerciseHistory));
+        }
+
+        // Event Listeners
+        backBtn.addEventListener('click', () => {
+            exercisePlayer.style.display = 'none';
+            clearInterval(timerInterval);
+        });
+
+        playPauseBtn.addEventListener('click', () => {
+            if (!currentExercise) return;
+            
+            isPlaying = !isPlaying;
+            
+            if (isPlaying) {
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                startTimeTracking();
+                logExercise('resumed');
+            } else {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                clearInterval(timerInterval);
+                logExercise('paused');
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (!isStopwatch && timeRemaining > 0) {
+                if (confirm("Are you sure you want to stop? The exercise will not be marked as completed.")) {
+                    clearInterval(timerInterval);
+                    exercisePlayer.style.display = 'none';
+                    logExercise('stopped');
+                }
+            } else {
+                clearInterval(timerInterval);
+                exercisePlayer.style.display = 'none';
+                logExercise('stopped');
+            }
+        });
+
+        // Duration selector
+        durationSelector.addEventListener('click', (e) => {
+            if (e.target.classList.contains('duration-btn')) {
+                document.querySelectorAll('.duration-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                e.target.classList.add('active');
+                
+                selectedDuration = parseInt(e.target.dataset.duration);
+                timeRemaining = selectedDuration * 60;
+                updateTimerDisplay();
+                
+                if (isPlaying) {
+                    startTimeTracking();
+                }
+            }
+        });
+
+        // Guide toggle
+        guideToggle.addEventListener('change', () => {
+            guideEnabled = guideToggle.checked;
+            updateGuideText();
+        });
+
+        // Restart exercise
+        restartBtn.addEventListener('click', () => {
+            if (!currentExercise) return;
+            
+            // Reset based on exercise type
+            if (currentExercise.timed) {
+                timeRemaining = selectedDuration * 60;
+                updateTimerDisplay();
+            } else {
+                timeElapsed = 0;
+                updateStopwatchDisplay();
+            }
+            
+            updateGuideText();
+            
+            completionMessage.style.display = 'none';
+            guideText.style.display = 'block';
+            
+            isPlaying = true;
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            startTimeTracking();
+            
+            logExercise('restarted');
+        });
+
+        // Back to list button
+        backToListBtn.addEventListener('click', () => {
+            exercisePlayer.style.display = 'none';
+            clearInterval(timerInterval);
+        });
+
+        // Category filter buttons
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderExercises(btn.dataset.category);
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load external header and footer files
+            loadExternalFiles();
+            
+            // Render exercises
+            renderExercises();
+            
+            // Load user preferences
+            const savedGuidePref = localStorage.getItem('guideEnabled');
+            if (savedGuidePref !== null) {
+                guideEnabled = savedGuidePref === 'true';
+                guideToggle.checked = guideEnabled;
+            }
+            
+            // Save guide preference when changed
+            guideToggle.addEventListener('change', () => {
+                localStorage.setItem('guideEnabled', guideToggle.checked);
+            });
+        });
+    </script>
+</body>
+</html>

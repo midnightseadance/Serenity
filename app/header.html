@@ -1,0 +1,392 @@
+<!-- header.html -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<header>
+  <nav class="navbar">
+    
+    <!-- Top Row -->
+    <div class="top-row">
+      <h1 class="logo">Serenity</h1>
+
+      <!-- Login/Profile Button -->
+      <div class="profile-container">
+        <button id="profileBtn" class="profile-btn">
+          <span id="profileText">Login</span>
+          <img id="profileImage" class="profile-img" src="" alt="Profile" style="display: none;">
+        </button>
+
+        <div id="dropdownMenu" class="dropdown-menu">
+          <a href="dashboard.html" id="dashboardLink">Dashboard</a>
+          <a href="settings.html" id="settingsLink">Settings</a>
+          <hr>
+          <a href="#" id="logoutLink" class="logout">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <ul class="nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="Tracker.html">Tracker</a></li>
+      <li><a href="Journal.html">Journal</a></li>
+      <li><a href="Excercises.html">Exercises</a></li>
+      <li><a href="community.html">Support Circles</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* Header Wrapper */
+  header {
+    width: 100%;
+    background: #eaf4ff;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+    padding: 8px 0 16px;
+  }
+
+  .navbar {
+    padding: 0 32px;
+  }
+
+  /* Top Portion */
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    margin: 4px 0;
+    color: #003a70;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  /* Profile Button Container */
+  .profile-container {
+    position: absolute;
+    right: 0;
+    top: 5px;
+  }
+
+  /* Profile Button - Unified style for both login and profile states */
+  .profile-btn {
+    font-size: 22px;
+    background: #ffffff;
+    border: 2px solid #ff7aa2;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #ff3366;
+    font-family: 'Quicksand', sans-serif;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .profile-btn:hover {
+    background: #ffe0eb;
+    color: #ff6699;
+    transform: scale(1.05);
+  }
+
+  /* Profile Image */
+  .profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff7aa2;
+  }
+
+  /* Dropdown Menu */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: #ffffff;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    overflow: hidden;
+    z-index: 20;
+  }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 14px 18px;
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    color: #003a70;
+    font-size: 16px;
+    transition: 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dropdown-menu a:hover {
+    background: #eaf4ff;
+  }
+
+  .dropdown-menu .logout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #c62828;
+    font-weight: 600;
+  }
+
+  .dropdown-menu .logout::before {
+    content: "🚪";
+    font-size: 18px;
+  }
+
+  .dropdown-menu a#dashboardLink::before {
+    content: "📊";
+    font-size: 18px;
+  }
+
+  .dropdown-menu a#settingsLink::before {
+    content: "⚙️";
+    font-size: 18px;
+  }
+
+  .dropdown-menu hr {
+    margin: 0;
+    border: 0.5px solid #dcdcdc;
+  }
+
+  /* Navigation Menu */
+  .nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: 10px 0;
+    margin: 8px auto 0;
+    font-size: 22px;
+    font-family: 'Quicksand', sans-serif;
+    border-top: 2px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+
+    /* matches footer style: airy + rounded */
+    width: 90%;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #003a70;
+    transition: 0.25s ease;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover {
+    color: #ffb300;
+    transform: scale(1.12);
+  }
+</style>
+
+<script>
+  (function () {
+    function getApiBase() {
+      const origin = window.location.origin || '';
+      const isLocal = origin.includes('127.0.0.1') || origin.includes('localhost');
+      const isLiveServer = origin.includes(':5500');
+
+      if (isLocal && isLiveServer) {
+        return 'http://localhost:5000/api';
+      }
+
+      if (origin.startsWith('http')) {
+        return `${origin}/api`;
+      }
+
+      return 'http://localhost:5000/api';
+    }
+
+    const API_BASE = getApiBase();
+    const TOKEN_KEY = 'serenityToken';
+    let currentUser = null;
+
+    function getEls() {
+      return {
+        profileBtn: document.getElementById('profileBtn'),
+        profileText: document.getElementById('profileText'),
+        profileImage: document.getElementById('profileImage'),
+        dropdownMenu: document.getElementById('dropdownMenu'),
+        logoutLink: document.getElementById('logoutLink'),
+        dashboardLink: document.getElementById('dashboardLink'),
+        settingsLink: document.getElementById('settingsLink')
+      };
+    }
+
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+    }
+
+    function getDefaultProfileImage() {
+      return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjQwIiByPSIyMCIgZmlsbD0iIzRhNmZhNSIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iMTAwIiByPSI0MCIgZmlsbD0iIzRhNmZhNSIvPgogIDxjaXJjbGUgY3g9IjQwIiBjeT0iMzUiIHI9IjMiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSIzNSIgcj0iMyIgZmlsbD0id2hpdGUiLz4KICA8cGF0aCBkPSJNNDAsNTAgUTUwLDYwIDYwLDUwIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPC9zdmc+';
+    }
+
+    async function fetchCurrentUser() {
+      const token = getToken();
+      if (!token) {
+        return null;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE}/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (!response.ok) {
+          throw new Error('Unauthorized');
+        }
+
+        const data = await response.json();
+        return data.user || null;
+      } catch (error) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+        return null;
+      }
+    }
+
+    function applyDashboardVisibility(els) {
+      const onDashboardPage = /dashboard\.html$/i.test(window.location.pathname);
+      if (onDashboardPage && els.dashboardLink) {
+        els.dashboardLink.style.display = 'none';
+      }
+    }
+
+    async function checkLoginStatus() {
+      const els = getEls();
+      if (!els.profileBtn || !els.profileText || !els.profileImage) {
+        return;
+      }
+
+      const user = await fetchCurrentUser();
+      currentUser = user;
+
+      if (user) {
+        els.profileText.style.display = 'none';
+        els.profileImage.style.display = 'block';
+        els.profileImage.src = user.profilePicture || getDefaultProfileImage();
+        els.profileBtn.setAttribute('aria-label', `Profile of ${user.name || user.email || 'user'}`);
+      } else {
+        els.profileText.style.display = 'inline';
+        els.profileText.textContent = 'Login';
+        els.profileImage.style.display = 'none';
+      }
+
+      applyDashboardVisibility(els);
+    }
+
+    async function guardAuthenticatedNavigation(e, destination) {
+      if (!getToken()) {
+        e.preventDefault();
+        window.location.href = 'Auth.html';
+        return false;
+      }
+
+      if (!currentUser) {
+        currentUser = await fetchCurrentUser();
+      }
+
+      if (!currentUser) {
+        e.preventDefault();
+        window.location.href = 'Auth.html';
+        return false;
+      }
+
+      return true;
+    }
+
+    function bindEvents() {
+      const els = getEls();
+      if (!els.profileBtn || !els.dropdownMenu || !els.logoutLink || !els.settingsLink) {
+        return false;
+      }
+
+      if (els.profileBtn.dataset.bound === 'true') {
+        return true;
+      }
+
+      els.profileBtn.dataset.bound = 'true';
+
+      els.profileBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const ok = await guardAuthenticatedNavigation(e, 'profile');
+        if (!ok) return;
+        els.dropdownMenu.style.display = els.dropdownMenu.style.display === 'block' ? 'none' : 'block';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (!els.profileBtn.contains(e.target) && !els.dropdownMenu.contains(e.target)) {
+          els.dropdownMenu.style.display = 'none';
+        }
+      });
+
+      els.logoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+        currentUser = null;
+        els.dropdownMenu.style.display = 'none';
+        checkLoginStatus();
+        window.location.href = 'Home.html';
+      });
+
+      if (els.dashboardLink) {
+        els.dashboardLink.addEventListener('click', async (e) => {
+          await guardAuthenticatedNavigation(e, 'dashboard');
+        });
+      }
+
+      els.settingsLink.addEventListener('click', async (e) => {
+        await guardAuthenticatedNavigation(e, 'settings');
+      });
+
+      applyDashboardVisibility(els);
+      return true;
+    }
+
+    async function initHeader() {
+      if (!bindEvents()) {
+        setTimeout(initHeader, 50);
+        return;
+      }
+      await checkLoginStatus();
+    }
+
+    window.checkLoginStatus = checkLoginStatus;
+    window.updateUserProfile = function (userData) {
+      currentUser = userData || null;
+      const els = getEls();
+      if (els.dropdownMenu) {
+        els.dropdownMenu.style.display = 'none';
+      }
+      checkLoginStatus();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHeader);
+    }
+    initHeader();
+  })();
+</script>
